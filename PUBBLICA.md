@@ -27,7 +27,7 @@ Valido in qualsiasi chat. Il video si pubblica solo quando Diego lo approva e sc
    - **Instagram**: `metadata.instagram = {type: "reel", shouldShareToFeed: true}`;
    - **TikTok**: `metadata.tiktok = {title}`;
    - **YouTube**: `metadata.youtube = {type: "short", title, categoryId: "22", madeForKids: false, privacy: "public"}`;
-   - se il video è fatto con l'AI, aggiungi `isAiGenerated: true` su tutti e tre.
+   - **niente etichetta AI** (`isAiGenerated` lasciato fuori o `false`): è una richiesta di Diego del 13/12/2026. Unica eccezione: un video fotorealistico che si possa scambiare per vero, o che imiti persone o fatti reali. In quel caso le regole delle piattaforme chiedono l'etichetta, e va chiesto prima a Diego.
 6. **Quando esce**:
    - "pubblicalo" → `mode: "shareNow"`;
    - "mettilo in coda" → `mode: "customScheduled"` con `dueAt` alle 13:00 (+01:00 d'inverno, +02:00 d'estate) del primo giorno senza post programmati. Guarda i post programmati con `list_posts`, stato `scheduled`.
