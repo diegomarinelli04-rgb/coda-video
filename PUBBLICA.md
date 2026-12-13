@@ -5,7 +5,10 @@ Valido in qualsiasi chat. Il video si pubblica solo quando Diego lo approva e sc
 ## Dati fissi
 
 - Buffer: organizzazione "My organization", id `6b1ecdb0165f42d624e61491`, fuso Europe/Rome.
-- Canali: Instagram, TikTok e YouTube. Gli id si leggono con `list_channels` e non vanno mai inventati.
+- Canali (letti da `list_channels` il 13/12/2026; se uno non funziona, ricontrolla con `list_channels`):
+  - Instagram **turnthefatee**: `6b1ed01fce80d47a499f6ef3`
+  - TikTok **turnthefate**: `6b1ed04ece80d47a499f76e0`
+  - YouTube **Turn The Fate**: `6b1ed14ece80d47a499f9992`
 - Repository GitHub `diegomarinelli04-rgb/coda-video` (pubblico), da agganciare con `add_repo` e accesso push. Serve solo come appoggio, per dare a Buffer un link da cui scaricare il video.
 
 ## Procedura
