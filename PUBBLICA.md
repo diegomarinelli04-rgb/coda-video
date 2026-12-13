@@ -14,6 +14,9 @@ Valido in qualsiasi chat. Il video si pubblica solo quando Diego lo approva e sc
 ## Procedura
 
 1. **Controlla il video**: MP4 verticale 9:16, da 3 secondi a 3 minuti, meno di 95 MB.
+1b. **Versione per TikTok**: TikTok rovina la grana animata e le scene buie. Prepara sempre una copia pulita:
+   `ffmpeg -i in.mp4 -vf "hqdn3d=10:8:40:40,unsharp=5:5:0.35,format=yuv420p" -c:v libx264 -preset slow -crf 18 -maxrate 14M -bufsize 28M -profile:v high -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart -c:a aac -b:a 192k -ar 48000 out_tiktok.mp4`
+   Usala per il post TikTok; per Instagram e YouTube va bene l'originale.
 2. **Caricalo su GitHub** in `video/AAAA-MM-GG-<nome>.mp4`, poi commit e push su `main`.
    Link pubblico: `https://raw.githubusercontent.com/diegomarinelli04-rgb/coda-video/main/video/<file>`
 3. **Caricalo su Buffer** con `upload_asset` passando `url` = il link qui sopra. Se lo stato è "processing", controlla con `list_assets` finché non è "ready".
