@@ -1,36 +1,29 @@
-# Come si pubblica il video del giorno
+# Come si pubblicano i video di Diego (con Buffer)
 
-Istruzioni per l'attività programmata che ogni giorno, verso le 13:00 (ora di Roma), pubblica un video della coda.
+Valido in qualsiasi chat. Il video si pubblica solo quando Diego lo approva e scrive "pubblicalo" (esce subito) oppure "mettilo in coda" (esce alle 13:00 del primo giorno libero).
 
-## Formato della coda
+## Dati fissi
 
-Ogni video approvato da Diego è una cartella dentro `coda/`. Il nome della cartella comincia con un numero che decide l'ordine di uscita, per esempio `coda/001-moka/`.
-
-Ogni cartella contiene:
-- `video.mp4`: verticale 9:16, da 3 a 60 secondi, meno di 95 MB;
-- `info.json`, con questi campi:
-
-```json
-{
-  "titolo": "Perché il caffè sale nella moka? ☕",
-  "descrizione": "Testo del post, con gli hashtag alla fine #perchefunziona #scienza",
-  "piattaforme": ["instagram", "tiktok", "youtube"],
-  "fatto_con_ai": false
-}
-```
-
-Una cartella entra in `coda/` solo dopo che Diego ha approvato il video in chat.
+- Buffer: organizzazione "My organization", id `6b1ecdb0165f42d624e61491`, fuso Europe/Rome.
+- Canali: Instagram, TikTok e YouTube. Gli id si leggono con `list_channels` e non vanno mai inventati.
+- Repository GitHub `diegomarinelli04-rgb/coda-video` (pubblico), da agganciare con `add_repo` e accesso push. Serve solo come appoggio, per dare a Buffer un link da cui scaricare il video.
 
 ## Procedura
 
-1. Prendi la prima cartella di `coda/` in ordine alfabetico. Se `coda/` è vuota, non pubblicare niente e avvisa Diego che la coda è finita.
-2. Il link pubblico del video è:
-   `https://raw.githubusercontent.com/diegomarinelli04-rgb/coda-video/main/coda/<cartella>/video.mp4`
-3. Pubblica con Windsor.ai (strumenti `mcp__Windsor_ai_for_Social_Media__*`), una piattaforma alla volta, solo su quelle elencate in `piattaforme`:
-   - **instagram**: account `17841479859539604`, azione `create_video_post`, parametri `video_url` e `caption` = descrizione, `share_to_feed: true`; se `fatto_con_ai` è true, anche `is_ai_generated: true`.
-   - **tiktok**: connector `tiktok_organic`, account `_000Mz4xUrmYVNa4bVoitdXH7G6vNZ7AsMwQ`, azione `create_video_post`, parametri `video_url` e `caption` = descrizione.
-   - **youtube**: connector `youtube`, account dato da `get_connectors`. Azione `upload_video` con `video_url`, `title` = titolo + " #Shorts" (max 100 caratteri), `description`, `made_for_kids: false`, `privacy_status: "public"`. Se YouTube non risulta collegato, saltalo e scrivilo nel resoconto.
-4. Se una piattaforma dà errore, riprova una sola volta. Se fallisce ancora, vai avanti con le altre e annota l'errore.
-5. Sposta la cartella da `coda/` a `pubblicati/AAAA-MM-GG-<cartella>/` e aggiungi un file `esito.json` con id ed eventuali errori per piattaforma. Fai commit e push su `main`.
-   Se **tutte** le piattaforme sono fallite, lascia la cartella in `coda/`, così domani si riprova.
-6. Manda a Diego un messaggio breve, in italiano, con cosa è uscito, dove, gli eventuali errori e quanti video restano in coda. Se ne restano 2 o meno, ricordagli di aggiungerne altri.
+1. **Controlla il video**: MP4 verticale 9:16, da 3 secondi a 3 minuti, meno di 95 MB.
+2. **Caricalo su GitHub** in `video/AAAA-MM-GG-<nome>.mp4`, poi commit e push su `main`.
+   Link pubblico: `https://raw.githubusercontent.com/diegomarinelli04-rgb/coda-video/main/video/<file>`
+3. **Caricalo su Buffer** con `upload_asset` passando `url` = il link qui sopra. Se lo stato è "processing", controlla con `list_assets` finché non è "ready".
+4. **Prepara il testo, uguale per tutti e tre i social**:
+   - `text` = descrizione con hashtag (la stessa ovunque);
+   - titolo breve per YouTube (max 100 caratteri) e per TikTok.
+5. **Crea un post per ogni canale** con `create_post`, `schedulingType: "automatic"`, `assets: [{video: {id}}]`, e:
+   - **Instagram**: `metadata.instagram = {type: "reel", shouldShareToFeed: true}`;
+   - **TikTok**: `metadata.tiktok = {title}`;
+   - **YouTube**: `metadata.youtube = {type: "short", title, categoryId: "22", madeForKids: false, privacy: "public"}`;
+   - se il video è fatto con l'AI, aggiungi `isAiGenerated: true` su tutti e tre.
+6. **Quando esce**:
+   - "pubblicalo" → `mode: "shareNow"`;
+   - "mettilo in coda" → `mode: "customScheduled"` con `dueAt` alle 13:00 (+01:00 d'inverno, +02:00 d'estate) del primo giorno senza post programmati. Guarda i post programmati con `list_posts`, stato `scheduled`.
+   - Il piano gratuito tiene al massimo 10 post programmati per canale.
+7. **Avvisa Diego**: dove e quando esce il video, più gli eventuali errori.
