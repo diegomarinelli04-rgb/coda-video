@@ -13,4 +13,4 @@ Procedura completa in `PUBBLICA.md` (Buffer, id dei canali, formato, versione pu
 - Attività programmata **"Controllo coda video Buffer"** ogni giorno alle 12:37: avvisa cosa esce ed eventuali errori.
 - **Canzoni caricate nel file**: rischio che Instagram o YouTube le silenzino; in alternativa Diego le aggiunge dall'app.
 - **ElevenLabs** collegato (piano gratuito, 10.000 crediti al mese; ~300–500 per video). Dominio elevenlabsusercontent.com consentito.
-- Canale inglese automatico: da creare (nuovi account + secondo Buffer come connettore personalizzato `https://mcp.buffer.com/mcp`).
+- **Daily Why** (profilo "Come funziona" gestito da Claude): secondo Buffer, connettore personalizzato **Buffer_Daily_Why** (`https://mcp.buffer.com/mcp?account=dailywhy`), account chemmuowhy@gmail.com, organizzazione `6b1fd761be9ad303685154b7`. Canali e procedura in `categorie/05_perche_funziona/DAILY_WHY.md`. Pubblica ogni giorno alle 19:30.

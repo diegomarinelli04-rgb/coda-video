@@ -9,8 +9,12 @@ Video quotidiani che spiegano **perché funzionano le cose di tutti i giorni**. 
 - Ogni spiegazione va **verificata** prima di farci il video: gli errori scientifici nei commenti distruggono il canale.
 - Scritte al centro, durata 30–45 s.
 
+## Profilo Daily Why (gestito da Claude)
+Procedura giornaliera autonoma, canali, regole, kit e registro episodi: **`DAILY_WHY.md`**. Kit di produzione in `kit/` (helpers, outro con foto profilo, mix audio, musiche, esempi di render).
+
 ## Già fatti
 - Ep. 01 La moka: fatto in un'altra chat, il file non è nel repository.
+- Daily Why #01 lattina, #02 panettone, #03 sciacquone: vedi `DAILY_WHY.md`.
 
 ## Idee da fare
 Frigorifero · Wi-Fi · ascensore · microonde · aereo che vola · lucchetto a combinazione · sciacquone · campanello · pentola a pressione · campana (Fonderia Marinelli!).

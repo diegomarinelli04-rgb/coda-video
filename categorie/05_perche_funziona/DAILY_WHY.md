@@ -1,0 +1,50 @@
+# Daily Why — procedura per l'episodio del giorno (autonoma)
+
+Diego ha affidato a Claude il profilo **Daily Why**: un episodio "Perché funziona?" al giorno, fatto e pubblicato in autonomia su Instagram, TikTok e YouTube Shorts. Deve essere tutto perfetto: contenuto corretto, video curato, descrizione giusta, orario giusto.
+
+## Canali (Buffer "Buffer Daily Why", account chemmuowhy@gmail.com)
+- Connettore: **Buffer_Daily_Why** (NON il connettore "Buffer", che è Turn The Fate).
+- Organizzazione: `6b1fd761be9ad303685154b7`, fuso Europe/Rome.
+- Instagram **dailyywhyy**: `6b203f34b77058c040c1f52e` → `metadata.instagram = {type: "reel", shouldShareToFeed: true}`
+- TikTok **dailywhyy**: `6b204a06b77058c040c27c52` → `metadata.tiktok = {title}` (usa la versione `-tiktok.mp4`)
+- YouTube (canale "Chemmuo", da rinominare Daily Why): `6b203fe5b77058c040c20945` → `metadata.youtube = {type: "short", title: "... #shorts", categoryId: "27", madeForKids: false, privacy: "public"}`
+- Se un id non funziona, rileggi con `list_channels`. Niente etichetta AI (animazioni col codice, non realistiche).
+- Piano gratuito: max 10 post programmati per canale.
+
+## Orario di pubblicazione
+- **19:30** ora italiana (fascia serale, la più forte per Reels/TikTok/Shorts in Italia secondo i dati Buffer/SocialPilot 2026). `dueAt` con `+01:00` d'inverno, `+02:00` d'estate.
+- Quando il profilo avrà dati propri (dopo ~2 settimane), controlla con `get_aggregated_post_metrics` / analytics e sposta l'orario se un'altra fascia rende di più. Scrivi qui la decisione.
+
+## Regole fisse di Diego
+- Temi **universali** (oggetti/fenomeni che tutti conoscono). Niente riferimenti a Diego, alla sua famiglia o a luoghi suoi (es. Agnone).
+- Segui i **trend del momento**: leggi la memoria `/areas/trend-video.md` se disponibile (ricerca vidIQ del lunedì) e la lista idee qui sotto. Feste e ricorrenze contano (Natale → panettone ecc.).
+- **Verifica i fatti** con WebSearch prima di scrivere: un errore scientifico nei commenti distrugge il canale.
+- Formato vincente: **domanda-gancio** con due risposte (quasi tutti sbagliano) → animazione che costruisce la spiegazione pezzo per pezzo → colpo finale → "Tu lo sapevi? Scrivilo nei commenti!" → outro fisso "Seguimi per altri video e altre curiosità!" con la foto profilo (`kit/outro.py`, `kit/outro_seguimi.mp3`, già registrato: non rigenerarlo).
+- Durata 30–45 s, verticale 1080×1920, 30 fps. Scritte al centro (sottotitoli a y≈1440, etichette in alto).
+- Video **fatti col codice** (cairo + ffmpeg). MAI generare video o immagini con ElevenLabs o altri generatori a pagamento.
+- **Voce**: ElevenLabs `creative_generate_speech`, voce **Giulia** `uC9VI5XrTxXRNlCzGSKR`, modello `eleven_v4`, `generations_count: 1`, tag `[excited]`, `[laughs softly]` prima del finale. Le parole con i tempi arrivano in `creative_get_flow_run_status` → usale per sottotitoli e sincronia.
+- **Crediti ElevenLabs**: prima di generare controlla con `account_get_usage`. Se non bastano (~700 crediti a episodio), NON usare voci sintetiche brutte: salta il giorno e avvisa Diego.
+- **Musica**: sempre una canzone **diversa** dall'episodio precedente, **adatta al tema** (natalizia a Natale…), **molto bassa** sotto la voce: `kit/mix.py` con `vol=0.12` (0.17 per le .wav sintetiche) + ducking automatico. Canzoni in `kit/music/` (Pixabay, uso libero) — tieni il registro nella tabella episodi. Niente canzoni famose protette nel file.
+- Effetti sonori sintetizzati (vedi `kit/esempi/*_sfx.py`).
+
+## Come si fa (ogni giorno)
+1. `git clone` del repo (già agganciato), leggi questo file e la tabella episodi.
+2. Scegli il tema (non già fatto), verifica i fatti, scrivi il testo (~70–90 parole).
+3. Voce ElevenLabs → scarica l'mp3 → parole con tempi in `words.json` (+ outro con `kit/outro_words.json` spostato al momento dell'outro, ~0,25 s dopo l'ultima parola).
+4. Animazione: copia uno degli `kit/esempi/*_render.py` come base (stesse funzioni `helpers.py`, header "PERCHÉ FUNZIONA?" + "#NN", bottoni domanda, etichette, sottotitoli, `draw_outro`). Controlla alcuni fotogrammi prima del render completo.
+5. Effetti + mix (`kit/mix.py`): voce + outro + effetti + musica bassa. Picco < -0.3 dBFS.
+6. Versione TikTok: `ffmpeg -i in.mp4 -vf "hqdn3d=10:8:40:40,unsharp=5:5:0.35,format=yuv420p" -c:v libx264 -preset medium -crf 18 -maxrate 14M -bufsize 28M -profile:v high -movflags +faststart -c:a aac -b:a 192k -ar 48000 out-tiktok.mp4`
+7. Copia in `video/AAAA-MM-GG-dailywhy-NN-<tema>.mp4` (+ `-tiktok.mp4`), commit e push su `main`.
+8. Buffer_Daily_Why: `upload_asset` con `url` = `https://raw.githubusercontent.com/diegomarinelli04-rgb/coda-video/main/video/<file>`; poi `create_post` sui 3 canali, `schedulingType: "automatic"`, `mode: "customScheduled"`, `dueAt` 19:30 di oggi.
+9. Descrizione (uguale sui 3): gancio con emoji + domanda + "Tu lo sapevi? 👇" + "Segui per un perché al giorno 🤔" + 6–7 hashtag (#perchéfunziona #curiosità #losapevi #scienza #dailywhy + 2 sul tema). Titolo YouTube/TikTok = la domanda + emoji (YouTube + " #shorts").
+10. Aggiorna la tabella episodi qui sotto (commit + push) e manda a Diego un messaggio breve: tema, orario, link al video su GitHub.
+
+## Episodi
+| # | Data uscita | Tema | Musica | Note |
+|---|---|---|---|---|
+| 01 | 14/12 (Diego, IG+YT; TikTok a mano) | Linguetta della lattina (in su o in giù?) | 01 funky | |
+| 02 | 14/12 (Diego, IG+YT; TikTok a mano) | Panettone a testa in giù | 09 jingle bells (sintetizzata) | |
+| 03 | 15/12 19:30 (Buffer, tutti e 3) | Sciacquone e galleggiante | 02 quirky | |
+
+## Idee da fare
+Frigorifero · Wi-Fi · ascensore (freni di sicurezza) · microonde · aereo che vola · lucchetto a combinazione · campanello · pentola a pressione · cerniera lampo · accendino · ombrello · termos · velcro · specchio retrovisore notte/giorno · forchette nella mela (trend) · grattugia (strappa o taglia?) · luci di Natale (perché se ne brucia una non si spengono tutte) · neve artificiale · palla di vetro con la neve.
