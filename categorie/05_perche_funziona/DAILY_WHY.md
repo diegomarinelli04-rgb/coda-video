@@ -6,7 +6,7 @@ Diego ha affidato a Claude il profilo **Daily Why**: un episodio "Perché funzio
 - Connettore: **Buffer_Daily_Why** (NON il connettore "Buffer", che è Turn The Fate).
 - Organizzazione: `6b1fd761be9ad303685154b7`, fuso Europe/Rome.
 - Instagram **dailyywhyy**: `6b203f34b77058c040c1f52e` → `metadata.instagram = {type: "reel", shouldShareToFeed: true}`
-- TikTok **dailywhyy**: `6b204a06b77058c040c27c52` → `metadata.tiktok = {title}` (usa la versione `-tiktok.mp4`)
+- TikTok **dailywhyy**: `6b204a06b77058c040c27c52` → `metadata.tiktok = {title}` (stesso file master degli altri)
 - YouTube (canale "Chemmuo", da rinominare Daily Why): `6b203fe5b77058c040c20945` → `metadata.youtube = {type: "short", title: "... #shorts", categoryId: "27", madeForKids: false, privacy: "public"}`
 - Se un id non funziona, rileggi con `list_channels`. Niente etichetta AI (animazioni col codice, non realistiche).
 - Piano gratuito: max 10 post programmati per canale.
@@ -33,8 +33,8 @@ Diego ha affidato a Claude il profilo **Daily Why**: un episodio "Perché funzio
 3. Voce ElevenLabs → scarica l'mp3 → parole con tempi in `words.json` (+ outro con `kit/outro_words.json` spostato al momento dell'outro, ~0,25 s dopo l'ultima parola).
 4. Animazione: copia uno degli `kit/esempi/*_render.py` come base (stesse funzioni `helpers.py`, header "PERCHÉ FUNZIONA?" + "#NN", bottoni domanda, etichette, sottotitoli, `draw_outro`). Controlla alcuni fotogrammi prima del render completo.
 5. Effetti + mix (`kit/mix.py`): voce + outro + effetti + musica bassa. Picco < -0.3 dBFS.
-6. Versione TikTok: `ffmpeg -i in.mp4 -vf "hqdn3d=10:8:40:40,unsharp=5:5:0.35,format=yuv420p" -c:v libx264 -preset medium -crf 18 -maxrate 14M -bufsize 28M -profile:v high -movflags +faststart -c:a aac -b:a 192k -ar 48000 out-tiktok.mp4`
-7. Copia in `video/AAAA-MM-GG-dailywhy-NN-<tema>.mp4` (+ `-tiktok.mp4`), commit e push su `main`.
+6. **Qualità video (importantissimo, soprattutto per TikTok):** il render deve usare `kit/encode.py` (`from encode import ENC` → `[...'-i','-', *ENC, out]`): colori bt709 corretti, crf 14 preset slow, grana invisibile anti-bande per gli sfondi scuri, bitrate alto (~3 Mbps). Un **unico file master** per Instagram, TikTok e YouTube: NON fare più la versione `-tiktok` con hqdn3d/unsharp (impastava l'animazione). Il mix (`kit/mix.py`) copia il video senza ricomprimerlo. Prima di pubblicare controlla un fotogramma del file finale ingrandito: scritte nitide, niente bande, colori uguali al render.
+7. Copia in `video/AAAA-MM-GG-dailywhy-NN-<tema>.mp4`, commit e push su `main`.
 8. Buffer_Daily_Why: `upload_asset` con `url` = `https://raw.githubusercontent.com/diegomarinelli04-rgb/coda-video/main/video/<file>`; poi `create_post` sui 3 canali, `schedulingType: "automatic"`, `mode: "customScheduled"`, `dueAt` 19:30 di oggi.
 9. Descrizione (uguale sui 3): gancio con emoji + domanda + "Tu lo sapevi? 👇" + "Segui per un perché al giorno 🤔" + 6–7 hashtag (#perchéfunziona #curiosità #losapevi #scienza #dailywhy + 2 sul tema). Titolo YouTube/TikTok = la domanda + emoji (YouTube + " #shorts").
 10. Aggiorna la tabella episodi qui sotto (commit + push) e manda a Diego un messaggio breve: tema, orario, link al video su GitHub.
@@ -44,7 +44,7 @@ Diego ha affidato a Claude il profilo **Daily Why**: un episodio "Perché funzio
 |---|---|---|---|---|
 | 01 | 14/12 (Diego, IG+YT; TikTok a mano) | Linguetta della lattina (in su o in giù?) | 01 funky | |
 | 02 | 14/12 (Diego, IG+YT; TikTok a mano) | Panettone a testa in giù | 09 jingle bells (sintetizzata) | |
-| 03 | 15/12 19:30 (Buffer, tutti e 3) | Sciacquone e galleggiante | 02 quirky | |
+| 03 | 15/12 19:30 (Buffer, tutti e 3) | Sciacquone e galleggiante | 02 quirky | rifatto in alta qualità (`-hq.mp4`) |
 
 ## Idee da fare
 Frigorifero · Wi-Fi · ascensore (freni di sicurezza) · microonde · aereo che vola · lucchetto a combinazione · campanello · pentola a pressione · cerniera lampo · accendino · ombrello · termos · velcro · specchio retrovisore notte/giorno · forchette nella mela (trend) · grattugia (strappa o taglia?) · luci di Natale (perché se ne brucia una non si spengono tutte) · neve artificiale · palla di vetro con la neve.

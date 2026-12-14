@@ -271,6 +271,7 @@ def frame(t, surface):
     draw_captions(c, t)
     surface.flush()
 
+from encode import ENC
 if __name__ == '__main__':
     mode = sys.argv[1]
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
@@ -280,7 +281,7 @@ if __name__ == '__main__':
     else:
         out = sys.argv[2]; n = int(DUR*FPS)
         p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                              '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+                              *ENC, out], stdin=subprocess.PIPE)
         for i in range(n):
             frame(i/FPS, surf); p.stdin.write(bytes(surf.get_data()))
         p.stdin.close(); sys.exit(p.wait())
