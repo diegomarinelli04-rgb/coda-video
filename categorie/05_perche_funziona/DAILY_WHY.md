@@ -12,7 +12,7 @@ Diego ha affidato a Claude il profilo **Daily Why**: un episodio "Perché funzio
 - Piano gratuito: max 10 post programmati per canale.
 
 ## Orario di pubblicazione
-- Decisione di Diego (15/12/2026): da **venerdì 18/12/2026**, ogni giorno, la creazione del video parte alle **18:00** ora italiana. Il 16 e il 17/12 non esce niente. L'orario di uscita lo sceglie Claude, in base a quello che rende di più.
+- Decisione di Diego (15/12/2026): da **venerdì 18/12/2026**, ogni giorno, la creazione del video parte alle **18:00** ora italiana. Il 16/12 è uscito l'ep. 04 su richiesta di Diego, il 17/12 non esce niente. L'orario di uscita lo sceglie Claude, in base a quello che rende di più.
 - Uscita: **19:30** ora italiana (fascia serale, la più forte per Reels/TikTok/Shorts in Italia secondo i dati Buffer/SocialPilot 2026). `dueAt` con `+01:00` d'inverno, `+02:00` d'estate. Se il video è pronto dopo le 19:25, pubblica subito (`mode: "shareNow"`, senza `dueAt`).
 - Quando il profilo avrà dati propri (dopo ~2 settimane), controlla con `get_aggregated_post_metrics` / analytics e sposta l'orario se un'altra fascia rende di più. Scrivi qui la decisione.
 
@@ -46,6 +46,7 @@ Diego ha affidato a Claude il profilo **Daily Why**: un episodio "Perché funzio
 | 01 | 14/12 (Diego, IG+YT; TikTok a mano) | Linguetta della lattina (in su o in giù?) | 01 funky | |
 | 02 | 14/12 (Diego, IG+YT; TikTok a mano) | Panettone a testa in giù | 09 jingle bells (sintetizzata) | |
 | 03 | 15/12 19:30 (Buffer, tutti e 3) | Sciacquone e galleggiante | 02 quirky | rifatto in alta qualità (`-hq.mp4`) |
+| 04 | 16/12 19:30 (Buffer, tutti e 3) | Luci di Natale: se una si brucia le altre restano accese (filino di riserva) | 09 jingle bells (sintetizzata) | chiesto da Diego in chat; `kit/esempi/ep04_*` |
 
 ## Idee da fare
-Frigorifero · Wi-Fi · ascensore (freni di sicurezza) · microonde · aereo che vola · lucchetto a combinazione · campanello · pentola a pressione · cerniera lampo · accendino · ombrello · termos · velcro · specchio retrovisore notte/giorno · forchette nella mela (trend) · grattugia (strappa o taglia?) · luci di Natale (perché se ne brucia una non si spengono tutte) · neve artificiale · palla di vetro con la neve.
+Frigorifero · Wi-Fi · ascensore (freni di sicurezza) · microonde · aereo che vola · lucchetto a combinazione · campanello · pentola a pressione · cerniera lampo · accendino · ombrello · termos · velcro · specchio retrovisore notte/giorno · forchette nella mela (trend) · grattugia (strappa o taglia?) · neve artificiale · palla di vetro con la neve.
