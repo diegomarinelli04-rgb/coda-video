@@ -18,6 +18,7 @@ Diego ha affidato a Claude il profilo **Daily Why**: un episodio "Perché funzio
   2. Riferimenti per l'Italia (Reels/TikTok/Shorts): fascia serale 19–22 la più forte; pausa pranzo 12:30–14 seconda; nel weekend anche tarda mattinata. Controlla con una WebSearch veloce se ci sono novità o eventi del giorno (partite, feste, vigilie) che spostano il pubblico.
   3. Scegli UN orario (lo stesso per i 3 social, minuto non tondo tipo 19:20 o 13:10) tra le 12:30 e le 22:30, e scrivilo nella tabella episodi con il motivo in 3-4 parole. Varia ogni tanto per testare (es. 1 giorno su 5 prova una fascia diversa) e tieni le migliori.
 - Uscita: `mode: "customScheduled"`, `dueAt` all'orario scelto con `+01:00` d'inverno, `+02:00` d'estate. Se il video è pronto dopo l'orario scelto, pubblica subito (`shareNow`).
+- Decisione di Diego (19/12/2026): se un giorno salta (per esempio limite d'uso di Claude), **non si recupera**: alla prima esecuzione buona si riparte semplicemente dall'episodio successivo (ultimo della tabella + 1), con un solo episodio quel giorno.
 - I video usciti di notte o di mattina presto su richiesta di Diego sono recuperi del giorno prima (es. ep. 05 alle 3 del 19/12 = episodio del 18/12).
 
 ## Regole fisse di Diego
