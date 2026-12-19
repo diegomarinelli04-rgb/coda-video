@@ -11,10 +11,14 @@ Diego ha affidato a Claude il profilo **Daily Why**: un episodio "Perché funzio
 - Se un id non funziona, rileggi con `list_channels`. Niente etichetta AI (animazioni col codice, non realistiche).
 - Piano gratuito: max 10 post programmati per canale.
 
-## Orario di pubblicazione
-- Decisione di Diego (15/12/2026): da **venerdì 18/12/2026**, ogni giorno, la creazione del video parte alle **18:00** ora italiana. Il 16/12 è uscito l'ep. 04 su richiesta di Diego, il 17/12 non esce niente. L'orario di uscita lo sceglie Claude, in base a quello che rende di più.
-- Uscita: **19:30** ora italiana (fascia serale, la più forte per Reels/TikTok/Shorts in Italia secondo i dati Buffer/SocialPilot 2026). `dueAt` con `+01:00` d'inverno, `+02:00` d'estate. Se il video è pronto dopo le 19:25, pubblica subito (`mode: "shareNow"`, senza `dueAt`).
-- Quando il profilo avrà dati propri (dopo ~2 settimane), controlla con `get_aggregated_post_metrics` / analytics e sposta l'orario se un'altra fascia rende di più. Scrivi qui la decisione.
+## Orario di pubblicazione (deciso ogni giorno)
+- Decisione di Diego (19/12/2026): **un episodio al giorno, tutti i giorni**, su Instagram, TikTok e YouTube. Ogni giorno Claude sceglie **il tema che può andare di più** e **l'orario che può rendere di più**, e programma lì l'uscita. La creazione parte alle **10:47** così c'è margine per uscire a qualunque ora dal primo pomeriggio in poi.
+- Come scegliere l'orario, ogni giorno:
+  1. Dati del profilo: `list_posts` (stato `sent`, `includeMetrics: true`) degli ultimi 14 giorni sui 3 canali → confronta visualizzazioni/interazioni per fascia oraria e giorno della settimana. Con meno di ~7 post usciti i dati sono pochi: pesano poco.
+  2. Riferimenti per l'Italia (Reels/TikTok/Shorts): fascia serale 19–22 la più forte; pausa pranzo 12:30–14 seconda; nel weekend anche tarda mattinata. Controlla con una WebSearch veloce se ci sono novità o eventi del giorno (partite, feste, vigilie) che spostano il pubblico.
+  3. Scegli UN orario (lo stesso per i 3 social, minuto non tondo tipo 19:20 o 13:10) tra le 12:30 e le 22:30, e scrivilo nella tabella episodi con il motivo in 3-4 parole. Varia ogni tanto per testare (es. 1 giorno su 5 prova una fascia diversa) e tieni le migliori.
+- Uscita: `mode: "customScheduled"`, `dueAt` all'orario scelto con `+01:00` d'inverno, `+02:00` d'estate. Se il video è pronto dopo l'orario scelto, pubblica subito (`shareNow`).
+- I video usciti di notte o di mattina presto su richiesta di Diego sono recuperi del giorno prima (es. ep. 05 alle 3 del 19/12 = episodio del 18/12).
 
 ## Regole fisse di Diego
 - Temi **universali** (oggetti/fenomeni che tutti conoscono). Niente riferimenti a Diego, alla sua famiglia o a luoghi suoi (es. Agnone).
@@ -30,13 +34,13 @@ Diego ha affidato a Claude il profilo **Daily Why**: un episodio "Perché funzio
 
 ## Come si fa (ogni giorno)
 1. `git clone` del repo (già agganciato), leggi questo file e la tabella episodi.
-2. Scegli il tema (non già fatto), verifica i fatti, scrivi il testo (~70–90 parole).
+2. Scegli il tema che può andare di più (non già fatto): guarda quali episodi del profilo hanno reso meglio (metriche Buffer), i trend della settimana (memoria `/areas/trend-video.md`, una WebSearch su cosa è attuale oggi: stagione, feste, notizie) e la lista idee. Poi verifica i fatti e scrivi il testo (~70–90 parole).
 3. Voce ElevenLabs → scarica l'mp3 → parole con tempi in `words.json` (+ outro con `kit/outro_words.json` spostato al momento dell'outro, ~0,25 s dopo l'ultima parola).
 4. Animazione: copia uno degli `kit/esempi/*_render.py` come base (stesse funzioni `helpers.py`, header "PERCHÉ FUNZIONA?" + "#NN", bottoni domanda, etichette, sottotitoli, `draw_outro`). Controlla alcuni fotogrammi prima del render completo.
 5. Effetti + mix (`kit/mix.py`): voce + outro + effetti + musica bassa. Picco < -0.3 dBFS.
 6. **Qualità video (importantissimo, soprattutto per TikTok):** il render deve usare `kit/encode.py` (`from encode import ENC` → `[...'-i','-', *ENC, out]`): colori bt709 corretti, crf 14 preset slow, grana invisibile anti-bande per gli sfondi scuri, bitrate alto (~3 Mbps). Un **unico file master** per Instagram, TikTok e YouTube: NON fare più la versione `-tiktok` con hqdn3d/unsharp (impastava l'animazione). Il mix (`kit/mix.py`) copia il video senza ricomprimerlo. Prima di pubblicare controlla un fotogramma del file finale ingrandito: scritte nitide, niente bande, colori uguali al render.
 7. Copia in `video/AAAA-MM-GG-dailywhy-NN-<tema>.mp4`, commit e push su `main`.
-8. Buffer_Daily_Why: `upload_asset` con `url` = `https://raw.githubusercontent.com/diegomarinelli04-rgb/coda-video/main/video/<file>`; poi `create_post` sui 3 canali, `schedulingType: "automatic"`, `mode: "customScheduled"`, `dueAt` 19:30 di oggi (o `shareNow` se è tardi, vedi "Orario di pubblicazione"). Poi controlla con `get_post` che i 3 post siano a posto, senza errori.
+8. Buffer_Daily_Why: `upload_asset` con `url` = `https://raw.githubusercontent.com/diegomarinelli04-rgb/coda-video/main/video/<file>`; poi `create_post` sui 3 canali, `schedulingType: "automatic"`, `mode: "customScheduled"`, `dueAt` all'orario scelto oggi (o `shareNow` se è tardi, vedi "Orario di pubblicazione"). Poi controlla con `get_post` che i 3 post siano a posto, senza errori.
 9. Descrizione (uguale sui 3): gancio con emoji + domanda + "Tu lo sapevi? 👇" + "Segui per un perché al giorno 🤔" + 6–7 hashtag (#perchéfunziona #curiosità #losapevi #scienza #dailywhy + 2 sul tema). Titolo YouTube/TikTok = la domanda + emoji (YouTube + " #shorts").
 10. Aggiorna la tabella episodi qui sotto (commit + push) e manda a Diego un messaggio breve: tema, orario, link al video su GitHub.
 
