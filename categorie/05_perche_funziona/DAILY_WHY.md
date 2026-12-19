@@ -10,6 +10,7 @@ Diego ha affidato a Claude il profilo **Daily Why**: un episodio "Perché funzio
 - YouTube (canale "Chemmuo", da rinominare Daily Why): `6b203fe5b77058c040c20945` → `metadata.youtube = {type: "short", title: "... #shorts", categoryId: "27", madeForKids: false, privacy: "public"}`
 - Se un id non funziona, rileggi con `list_channels`. Niente etichetta AI (animazioni col codice, non realistiche).
 - Piano gratuito: max 10 post programmati per canale.
+- **YouTube: max 1 Short al giorno** (Buffer rifiuta il secondo). Un recupero pubblicato di notte occupa lo slot YouTube di quel giorno.
 
 ## Orario di pubblicazione (deciso ogni giorno)
 - Decisione di Diego (19/12/2026): **un episodio al giorno, tutti i giorni**, su Instagram, TikTok e YouTube. Ogni giorno Claude sceglie **il tema che può andare di più** e **l'orario che può rendere di più**, e programma lì l'uscita. La creazione parte alle **10:47** così c'è margine per uscire a qualunque ora dal primo pomeriggio in poi.
@@ -53,6 +54,7 @@ Diego ha affidato a Claude il profilo **Daily Why**: un episodio "Perché funzio
 | 03 | 15/12 19:30 (Buffer, tutti e 3) | Sciacquone e galleggiante | 02 quirky | rifatto in alta qualità (`-hq.mp4`) |
 | 04 | 16/12 19:30 (Buffer, tutti e 3) | Luci di Natale: se una si brucia le altre restano accese (filino di riserva) | 09 jingle bells (sintetizzata) | chiesto da Diego in chat; `kit/esempi/ep04_*` |
 | 05 | 19/12 ~03:07 (Buffer, tutti e 3, pubblicato subito su richiesta di Diego; vale per il 18/12) | Thermos: come fa a sapere se è caldo o freddo? (vuoto + pareti a specchio) | 03 lofi chill | il run del 18/12 è fallito per limite d'uso; `kit/esempi/ep05_*` |
+| 06 | 19/12 19:10 (Buffer IG+TikTok; YouTube rifiutato: limite 1 Short al giorno già usato dal recupero ep. 05 delle 3:07) | Palla di vetro con la neve: perché scende lenta? (glicerina = liquido più viscoso + fiocchi piatti che ondeggiano; nata per sbaglio cercando luce per le sale operatorie) | 10 carillon "We Wish You a Merry Christmas" (sintetizzata, `kit/musicbox.py`) | orario: sabato prima di Natale, sera prima di uscire (19:10, test leggermente prima del solito 19:30); `kit/esempi/ep06_*` |
 
 ## Idee da fare
-Frigorifero · Wi-Fi · ascensore (freni di sicurezza) · microonde · aereo che vola · lucchetto a combinazione · campanello · pentola a pressione · cerniera lampo · accendino · ombrello · velcro · specchio retrovisore notte/giorno · forchette nella mela (trend) · grattugia (strappa o taglia?) · neve artificiale · palla di vetro con la neve.
+Frigorifero · Wi-Fi · ascensore (freni di sicurezza) · microonde · aereo che vola · lucchetto a combinazione · campanello · pentola a pressione · cerniera lampo · accendino · ombrello · velcro · specchio retrovisore notte/giorno · forchette nella mela (trend) · grattugia (strappa o taglia?) · neve artificiale.
