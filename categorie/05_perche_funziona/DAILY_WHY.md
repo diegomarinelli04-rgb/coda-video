@@ -47,6 +47,7 @@ Diego ha affidato a Claude il profilo **Daily Why**: un episodio "Perché funzio
 | 02 | 14/12 (Diego, IG+YT; TikTok a mano) | Panettone a testa in giù | 09 jingle bells (sintetizzata) | |
 | 03 | 15/12 19:30 (Buffer, tutti e 3) | Sciacquone e galleggiante | 02 quirky | rifatto in alta qualità (`-hq.mp4`) |
 | 04 | 16/12 19:30 (Buffer, tutti e 3) | Luci di Natale: se una si brucia le altre restano accese (filino di riserva) | 09 jingle bells (sintetizzata) | chiesto da Diego in chat; `kit/esempi/ep04_*` |
+| 05 | 19/12 ~03:07 (Buffer, tutti e 3, pubblicato subito su richiesta di Diego; vale per il 18/12) | Thermos: come fa a sapere se è caldo o freddo? (vuoto + pareti a specchio) | 03 lofi chill | il run del 18/12 è fallito per limite d'uso; `kit/esempi/ep05_*` |
 
 ## Idee da fare
-Frigorifero · Wi-Fi · ascensore (freni di sicurezza) · microonde · aereo che vola · lucchetto a combinazione · campanello · pentola a pressione · cerniera lampo · accendino · ombrello · termos · velcro · specchio retrovisore notte/giorno · forchette nella mela (trend) · grattugia (strappa o taglia?) · neve artificiale · palla di vetro con la neve.
+Frigorifero · Wi-Fi · ascensore (freni di sicurezza) · microonde · aereo che vola · lucchetto a combinazione · campanello · pentola a pressione · cerniera lampo · accendino · ombrello · velcro · specchio retrovisore notte/giorno · forchette nella mela (trend) · grattugia (strappa o taglia?) · neve artificiale · palla di vetro con la neve.
