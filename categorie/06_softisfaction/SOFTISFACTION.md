@@ -13,6 +13,36 @@ Il 27/12/2026 Diego ha affidato a Claude i tre profili **Softisfaction**: "da or
 - Solo codice: mai generatori a pagamento (ElevenLabs, vidIQ, Higgsfield, Kling).
 - Niente promesse false nei testi (se dici "2,000" devono essere 2.000).
 
+## Rotazione dei trend (richiesta di Diego del 27/12/2026, vale sopra tutto)
+"Ogni giorno 2 video e **ogni video un trend diverso**. Su YouTube un giorno un trend, un giorno un altro. Canale **molto dinamico**: deve attirare chi cerca questi video all'infinito."
+
+Regole pratiche:
+- I 2 video di un giorno sono sempre di **due trend diversi**, uno energico e uno calmo. Un trend non torna prima di **6 giorni**; quando torna cambia oggetto, percorso e colori.
+- YouTube: ogni giorno un trend diverso da quello del giorno prima; scegli tra i video già usciti o in uscita su IG/TikTok quello più forte non ancora messo su YouTube.
+- **Loop**: l'ultimo fotogramma si riattacca al primo senza stacco ogni volta che si può (gare escluse), così si riguarda senza accorgersene.
+- **Primo secondo**: il movimento è già partito e si capisce la domanda (chi vince? cosa succede a 100? regge?). Niente introduzioni ferme, tranne la scelta della biglia.
+- Il finale deve ripagare: esplosione, ultimo pezzo che va a posto, svuotamento, vincitore.
+- Una volta a settimana (il lunedì) fai 1-2 WebSearch sui trend satisfying del momento e aggiorna questa tabella: aggiungi i nuovi, togli quelli che rendono poco secondo le metriche.
+
+| # | Trend | Energia | Motore | Idee per variare |
+|---|---|---|---|---|
+| 1 | Taglia e raddoppia, poi esplode | energico | `cerchio_forbici`, `cerchio_laser`, `pistoni_seghe` | ghigliottina, elica, seghe sul bordo, spilli e bolle, frutta |
+| 2 | Gara di 3 biglie "pick your marble" | energico | `gara` | piste sempre nuove, spirali, altalene, acqua, notte con lanterne |
+| 3 | 0-100% soft | calmo | `soft_ciambella` | cubo di vetro, stella, anello, cuore; basi diverse |
+| 4 | Biglie in un luogo naturale | calmo | `ciotola` | ruscello con sassi, sabbia, pietra, candela |
+| 5 | Pallina musicale: ogni rimbalzo rompe una lastra sulla nota giusta | energico | da costruire (parti da `cerchio_*`) | melodie classiche di pubblico dominio (Per Elisa, Inno alla gioia, Canone), vetro, piastrelle, ghiaccio |
+| 6 | Fuga dai cerchi: una pallina rompe un anello alla volta | energico | da costruire (da `cerchio_*`) | anelli che girano con un varco, anelli di vetro, conto alla rovescia |
+| 7 | Sabbia cinetica tagliata a fette | calmo | da costruire (da `soft_ciambella`, mpm) | strati arcobaleno, lama, filo, stampo che si stacca |
+| 8 | Fusione: palline uguali si uniscono e crescono | energico | da costruire (da `cerchio_*`) | gocce di mercurio, pianeti di vetro, bolle |
+| 9 | Pressa o rulli contro oggetti morbidi | energico | da costruire (mpm) | cubo di gelatina, sfera di gomma, rulli lenti |
+| 10 | Riempimento perfetto: tante palline formano un disegno o un arcobaleno | calmo | da costruire (da `ciotola`) | cuore, onda, tramonto, mosaico |
+| 11 | Pioggia e acqua: foglie che si piegano e si svuotano | calmo | da costruire (da `gara`/`ciotola`) | bambù a bilanciere, ciotole a cascata |
+| 12 | Domino ed effetto a catena | energico | da costruire (da `gara`) | tessere di legno, spirale, finale a sorpresa |
+| 13 | Scia di colore: una pallina dipinge lo spazio | calmo | da costruire (da `cerchio_*`) | arcobaleno, inchiostro, pendoli che disegnano |
+| 14 | "Regge o no?": pesi sempre maggiori su un ponte o una rete | energico | da costruire (mpm) | rete elastica, vetro, ponte di legno |
+
+Quasi ogni giorno costruisci **un motore nuovo** (o una variante vera) e salvalo in `kit/` con il suo `run.sh`: così la varietà cresce. Se un motore nuovo non viene bene in tempo, usa un trend già pronto e riprova il giorno dopo: meglio un trend collaudato che un video brutto.
+
 ## Canali (connettore **Buffer**, organizzazione `6b1ecdb0165f42d624e61491`, Europe/Rome) — NON Buffer_Daily_Why
 - Instagram **softisfaction** `6b1ed01fce80d47a499f6ef3` → `metadata.instagram = {type:"reel", shouldShareToFeed:true}`
 - TikTok **softisfaction** `6b1ed04ece80d47a499f76e0` → nessun metadata
@@ -24,7 +54,7 @@ Instagram e TikTok verso le 13:00-13:30 e le 20:15-21:00; YouTube tra le 19:15 e
 
 ## Cosa fare a ogni esecuzione
 1. Leggi questo file. `list_posts` (scheduled, sending, error, sent) sui tre canali: trova i buchi dei **prossimi 3 giorni** e l'ultimo tipo uscito su ogni canale. Se è già tutto pieno, non creare niente.
-2. Crea fino a **2 video nuovi** di due tipi diversi. Parti dal kit ma **cambia davvero**: pista, materiali, oggetto, meccanismo, colori, luce. Guarda il registro per non ripeterti.
+2. Crea fino a **2 video nuovi** di **due trend diversi** secondo la rotazione qui sopra. Parti dal kit ma **cambia davvero**: pista, materiali, oggetto, meccanismo, colori, luce. Guarda il registro per non ripeterti.
 3. Prima del render completo guarda 3-4 fotogrammi. Dopo, controlla: 1080x1920, 60 fps, 15-40 s, audio tra -18 e -13 LUFS con picco sotto -0,5 dB, nessun oggetto che esce, si incastra o attraversa altro, scritte leggibili, niente nei 120 px in alto e nei 300 px in basso che sia importante.
 4. Carica i file su Buffer (vedi sotto) e programma. Video da tenere sotto 60 MB.
 5. Aggiorna il registro qui sotto, commit e push su `main` (solo codice e testo, **mai i video**).
@@ -54,7 +84,7 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 (vedi registro, righe "pronto")
 
 ## Registro
-| Data uscita | Canali | Tipo | Video | Note |
+| Data uscita | Canali | Tipo o n. trend | Video | Note |
 |---|---|---|---|---|
 | 27/12 18:19 | IG, TT, YT | B | Biglie nella ciotola di legno | "Watch until the last marble drops" |
 | 28/12 13:17 (YT 19:17) | IG, TT, YT | A | Tre forbici, 2.000 palline | |
