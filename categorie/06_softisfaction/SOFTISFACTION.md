@@ -26,16 +26,16 @@ Regole pratiche:
 
 | # | Trend | Energia | Motore | Idee per variare |
 |---|---|---|---|---|
-| 1 | Taglia e raddoppia, poi esplode | energico | `cerchio_forbici`, `cerchio_laser`, `pistoni_seghe` | ghigliottina, elica, seghe sul bordo, spilli e bolle, frutta |
+| 1 | Taglia e raddoppia, poi esplode | energico | `cerchio_forbici` (`cerchio_laser` solo come base di codice) | ghigliottina, elica, seghe sul bordo, spilli e bolle, frutta |
 | 2 | Gara di 3 biglie "pick your marble" | energico | `gara` | piste sempre nuove, spirali, altalene, acqua, notte con lanterne |
 | 3 | 0-100% soft | calmo | `soft_ciambella` | cubo di vetro, stella, anello, cuore; basi diverse |
 | 4 | Biglie in un luogo naturale | calmo | `ciotola` | ruscello con sassi, sabbia, pietra, candela |
-| 5 | Pallina musicale: ogni rimbalzo rompe una lastra sulla nota giusta | energico | da costruire (parti da `cerchio_*`) | melodie classiche di pubblico dominio (Per Elisa, Inno alla gioia, Canone), vetro, piastrelle, ghiaccio |
+| 5 | Pallina musicale: ogni rimbalzo suona la nota giusta | energico | `musica` | melodie di pubblico dominio (Per Elisa, Canone, Alla turca, Carillon), barre di vetro o ghiaccio, lastre che si rompono, due biglie in duetto |
 | 6 | Fuga dai cerchi: una pallina rompe un anello alla volta | energico | da costruire (da `cerchio_*`) | anelli che girano con un varco, anelli di vetro, conto alla rovescia |
 | 7 | Sabbia cinetica tagliata a fette | calmo | da costruire (da `soft_ciambella`, mpm) | strati arcobaleno, lama, filo, stampo che si stacca |
 | 8 | Fusione: palline uguali si uniscono e crescono | energico | da costruire (da `cerchio_*`) | gocce di mercurio, pianeti di vetro, bolle |
 | 9 | Pressa o rulli contro oggetti morbidi | energico | da costruire (mpm) | cubo di gelatina, sfera di gomma, rulli lenti |
-| 10 | Riempimento perfetto: tante palline formano un disegno o un arcobaleno | calmo | da costruire (da `ciotola`) | cuore, onda, tramonto, mosaico |
+| 10 | Riempimento perfetto: tante palline formano un disegno ("Guess the picture") | calmo | `disegno` | gatto, luna, tramonto, onda, fiore, farfalla; mai loghi o personaggi |
 | 11 | Pioggia e acqua: foglie che si piegano e si svuotano | calmo | da costruire (da `gara`/`ciotola`) | bambù a bilanciere, ciotole a cascata |
 | 12 | Domino ed effetto a catena | energico | da costruire (da `gara`) | tessere di legno, spirale, finale a sorpresa |
 | 13 | Scia di colore: una pallina dipinge lo spazio | calmo | da costruire (da `cerchio_*`) | arcobaleno, inchiostro, pendoli che disegnano |
@@ -60,7 +60,7 @@ Quasi ogni giorno costruisci **un motore nuovo** (o una variante vera) e salvalo
 - Il giorno del canale va dalle 20:00 all'01:00 della notte dopo: quei due video devono essere di trend diversi.
 - Quando negli USA cambia l'ora legale (14/3/2027) e in Italia no (fino al 28/3/2027), tieni ferma l'ora di New York.
 - Ogni lunedì confronta le visualizzazioni per orario con `list_posts` (`sent`, `includeMetrics`). Con almeno 10 video usciti per fascia, sposta quella più debole di un'ora e scrivilo qui.
-- I video già programmati "pistoni", "palla d'oro" e "laser" ripetono i trend 1 e 3: se hai pronto un trend nuovo e bello, mettilo al loro posto e **spostali più avanti** (con `edit_post`), senza cancellarli.
+- **SCARTATI, non ripubblicare mai** (27/12/2026, Diego: "scartalo completamente"): "Pistoni e seghe" (piatto, sembrava un cartone) e "Laser" (copia delle forbici). Lo standard minimo è la resa fotorealistica di `gara`, `musica`, `disegno` e `ciotola`: se un video nuovo esce più piatto di quelli, non va pubblicato.
 - Dati del vecchio profilo (dicembre 2026, storie horror, pochi video): su Instagram e TikTok i video usciti tra le 18 e le 21 hanno fatto in genere più di quelli usciti tra le 14 e le 16. TikTok da Buffer qui funziona (115-595 visualizzazioni).
 
 ## Cosa fare a ogni esecuzione
@@ -68,8 +68,9 @@ Quasi ogni giorno costruisci **un motore nuovo** (o una variante vera) e salvalo
 2. Crea fino a **2 video nuovi** di **due trend diversi** secondo la rotazione qui sopra. Parti dal kit ma **cambia davvero**: pista, materiali, oggetto, meccanismo, colori, luce. Guarda il registro per non ripeterti.
 3. Prima del render completo guarda 3-4 fotogrammi. Dopo, controlla: 1080x1920, 60 fps, 15-40 s, audio tra -18 e -13 LUFS con picco sotto -0,5 dB, nessun oggetto che esce, si incastra o attraversa altro, scritte leggibili, niente nei 120 px in alto e nei 300 px in basso che sia importante.
 4. Carica i file su Buffer (vedi sotto) e programma. Video da tenere sotto 60 MB.
-5. Aggiorna il registro qui sotto, commit e push su `main` (solo codice e testo, **mai i video**).
-6. Messaggio breve a Diego: cosa esce, quando, eventuali problemi.
+5. Leggi anche la sezione "Softisfaction" di `/areas/trend-video.md` in memoria (la scrive la ricerca del lunedì): i trend segnati forti hanno la precedenza nella scelta del prossimo motore.
+6. Aggiorna il registro qui sotto, commit e push su `main` (solo codice e testo, **mai i video**).
+7. Messaggio breve a Diego: cosa esce, quando, eventuali problemi.
 
 ### Caricare i video senza riempire il repo
 I video vanno su un ramo a parte che viene riscritto ogni volta, così l'archivio non cresce:
@@ -87,7 +88,8 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 
 - **`kit/gara/`** (tipo C) — il più comodo per avere varietà. `python3 make.py <numero|mano> uscita.mp4 '<json>'` fa tutto (~5 min): crea la pista dal numero, prova centinaia di gare, sceglie la più combattuta, cuoce luce e ombre, renderizza, fa i suoni. Json: `n` gare da provare, `still:1` solo fotogrammi in `t.jpg` (fallo sempre prima), `gx`,`gy` spostano le ombre delle foglie, `cfg`: `wood` 0 noce / 1 chiaro / 2 rossiccio, `wall` due colori del muro (interi 0xRRGGBB), `sun` direzione della luce, `eye`/`tgt`/`wid` inquadratura. Piste già viste che funzionano: 20, 22, 21, 26, 28, 33 (evita 29). Per piste davvero nuove scrivi una funzione come `course()` in `race.py` con `ramp`, `tunnel`, `pegs`, `box`, `stop`, `gate`; idee: scivolo a spirale, altalena, imbuto a ciotola, mulino, bivio con due tunnel, cascata d'acqua a lato. Non promettere mai un vincitore: è la fisica a decidere.
 - **`kit/cerchio_forbici/`, `kit/cerchio_laser/`** (tipo A) — `bash ../cerchio.sh` elenca i semi con la durata, `bash ../cerchio.sh SEME uscita.mp4` fa il video. `sim.c` = fisica e tagli, `render.c` = disegno, `lib.py` = scritte ed esplosione, `audio.py` = suoni. Per un video nuovo **cambia il meccanismo**: ghigliottina, elica, denti di sega sul bordo, martello, spilli che bucano bolle, bacchetta che gira, cerchio che si stringe, palline che cambiano forma (cubi, gocce, frutta tagliata).
-- **`kit/pistoni_seghe/`** (tipo A) — stessa procedura, dentro una vasca con pistoni e seghe.
+- **`kit/musica/`** (trend 5) — `bash run.sh uscita.mp4` (~3 min). Una biglia suona una melodia rimbalzando su barre di ceramica che si colorano. `song.py`: note, tempo, file di barre, traiettoria; lanciato da solo stampa i punti in cui la palla attraversa qualcosa (devono restare sopra -0,02). `film.py`: muro, colori, scritte. Prima del render guarda qualche fotogramma con `film.frame(i)` dopo `python3 bake.py 25`.
+- **`kit/disegno/`** (trend 10) — `bash run.sh uscita.mp4` (~12 min: lancialo in sottofondo). 530 biglie cadono a pioggia e formano un disegno dal basso. La caduta si simula prima, poi ogni biglia prende il colore del punto in cui finirà. In `film.py` cambia la forma (`pol` = contorno) e i colori (`C_`, tavolozza in `r.c` TINT/SW1/SW2, 7 colori); `scegli.py` trova la caduta più pulita; `scena.py` vasca, pioli, numero di biglie. Cancella `out.bin` per una caduta nuova.
 - **`kit/ciotola/`** (tipo B) — `bash run.sh` cerca i semi buoni, `bash run.sh SEME uscita.mp4`. Biglie di vetro in una ciotola di legno, luce tra le foglie. Varianti: pietra, sabbia, acqua, candela di sera, pioggia su foglie.
 - **`kit/soft_ciambella/`** (tipo B) — `bash run.sh` (anteprima `ts.jpg`), `bash run.sh uscita.mp4`. Oggetto lucido che cade a 0/25/50/75/100% di morbidezza. Cambia oggetto, forma della base (`pre.py`), materiali (`r8.c`).
 
@@ -101,7 +103,7 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 | 28/12 01:00 | IG, TT | 2 | Gara 02: legno chiaro su muro salvia, scalini e bivio (vince VERDE) | pista 22, asset `6b31513a31be2c2330812756`; non ancora su YouTube |
 | 28/12 20:00 (YT 22:00) | IG, TT, YT | 1 | Tre forbici, 2.000 palline | |
 | 29/12 01:00 (YT 29/12 22:03) | IG, TT, YT | 3 | Ciambella oro rosa su marmo nero | |
-| 29/12 20:00 | IG, TT | 1 | Pistoni e seghe, 1.000 palline | asset `6b314b8f2e3fff490bfb92f0`; pronto per YouTube: "From 1 ball to 1,000. Wait for the end 👀" |
+| 29/12 20:00 (YT 31/12 22:09) | IG, TT, YT | 5 | Biglia che suona l'Inno alla gioia su 30 barre che diventano arcobaleno | asset `6b315592c2cd4dec1cd78cd4` |
 | 30/12 01:00 | IG, TT | 3 | Palla d'oro su griglia di marmo verde | asset `6b314b6631d7481c3e974cd4`; pronto per YouTube: "Solid gold… until it isn't ✨" |
-| 30/12 20:00 (YT 31/12 22:09) | IG, TT, YT | 1 | Laser, 2.000 palline | |
+| 30/12 20:00 | IG, TT | 10 | "Guess the picture": 530 biglie formano un cuore arcobaleno | asset `6b31596b31d7481c3e9765cb`; pronto per YouTube: "Guess the picture before it's done 👀" |
 | 31/12 01:00 (YT 30/12 22:06) | IG, TT, YT | 2 | Gara 01: noce e bambù, pioli, 3 tunnel (vince BLU) | pista `mano` |
