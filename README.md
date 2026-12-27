@@ -10,5 +10,6 @@ Ogni categoria ha una cartella con le sue regole (README), il codice dei video g
 | `categorie/03_ripubblica_tiktok` | Video personali in cui la gente si rivede, con il colpo finale | italiano | voce calma ElevenLabs + ambiente |
 | `categorie/04_storie_horror_interattive` | Serie horror e misteriose a puntate dove il pubblico sceglie A/B | italiano | narratore + musica inquietante |
 | `categorie/05_perche_funziona` | Spiegazioni "perché funziona?" (la moka…), animazioni col codice | it / en | narratrice iperattiva ElevenLabs |
+| `categorie/06_softisfaction` | Video rilassanti e soddisfacenti (biglie, morbidi, cerchio che esplode, gare), gestiti da Claude ogni giorno | inglese | solo suoni degli oggetti |
 
 La cartella `video/` contiene i file finali da cui Buffer scarica i video.

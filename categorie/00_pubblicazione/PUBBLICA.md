@@ -6,10 +6,12 @@ Valido in qualsiasi chat. Il video si pubblica solo quando Diego lo approva e sc
 
 - Buffer: organizzazione "My organization", id `6b1ecdb0165f42d624e61491`, fuso Europe/Rome.
 - Canali (letti da `list_channels` il 13/12/2026; se uno non funziona, ricontrolla con `list_channels`):
-  - Instagram **turnthefatee**: `6b1ed01fce80d47a499f6ef3`
-  - TikTok **turnthefate**: `6b1ed04ece80d47a499f76e0`
-  - YouTube **Turn The Fate**: `6b1ed14ece80d47a499f9992`
+  - Instagram **softisfaction** (ex turnthefatee, dal 27/12/2026): `6b1ed01fce80d47a499f6ef3`
+  - TikTok **softisfaction** (ex turnthefate): `6b1ed04ece80d47a499f76e0`
+  - YouTube **Softisfaction | Relaxing Videos** (ex Turn The Fate): `6b1ed14ece80d47a499f9992`
 - Repository GitHub `diegomarinelli04-rgb/coda-video` (pubblico), da agganciare con `add_repo` e accesso push. Serve solo come appoggio, per dare a Buffer un link da cui scaricare il video.
+
+> Dal 27/12/2026 questi tre canali sono solo per i video Softisfaction: vedi `categorie/06_softisfaction/SOFTISFACTION.md`. Niente storie horror o altri temi qui.
 
 ## Procedura
 

@@ -1,0 +1,24 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+#include <string.h>
+#define NM 64
+typedef struct{float x[3],v[3],w[3],q[4],r,t0,snd,s;int st,col;}B;B b[NM];static float LU[260][340][3],CH[9];double T=0;FILE*fe,*fo;unsigned z_=9781;float rf(){z_^=z_<<13;z_^=z_>>17;z_^=z_<<5;return (z_&0xffffff)/16777216.f;}
+#define GR 46.f
+void ev(int ty,B*q,float v){if(T<0)return;float e[7]={(float)T,(float)ty,q->x[0],q->x[2],q->r,v,(float)q->col};fwrite(e,4,7,fe);}
+int main(int ac,char**av){z_+=atoi(av[1])*7717;FILE*f=fopen("sdf.bin","rb");fread(LU,4,260*340*3,f);fclose(f);f=fopen("ch.bin","rb");fread(CH,4,9,f);fclose(f);fe=fopen("ev.bin","wb");fo=fopen("pos.bin","wb");float dur=atof(av[2]);
+ /* partenze: una, poi sempre piu fitte, poi una pausa */int n=0;double t=-2.35;double iv=1.25;T=-2.4;while(t<dur-11.5&&n<NM){b[n].t0=t;n++;iv=iv*.90;if(iv<.20)iv=.20;t+=iv*(.85+.3*rf());}
+ fprintf(stderr,"biglie %d\n",n);for(int i=0;i<n;i++){B*q=b+i;q->r=.125f+.045f*rf();if(i==0)q->r=.165f;q->col=(int[]){0,1,5,2,4,3,0,6,5,4,1,0,2,5}[(i+(i/14)*3)%14];q->q[0]=1;float a=rf()*6,c=rf()*3;q->q[0]=cosf(a);q->q[1]=sinf(a)*cosf(c);q->q[2]=sinf(a)*sinf(c);q->snd=-1;}
+ float side[3]={CH[5],0,-CH[3]};int SUB=16;float dt=1.f/72/SUB;int NF=dur*72;
+ for(int fr=-173;fr<NF;fr++){{for(int i=0;i<n;i++){B*q=b+i;float o[10]={q->x[0],q->x[1],q->x[2],q->q[0],q->q[1],q->q[2],q->q[3],q->st>0&&q->st<3?q->r:0,(float)q->col,(float)((i*5+2)%7==0?1:i%3==1?2:0)};fwrite(o,4,10,fo);}for(int i=n;i<NM;i++){float o[10]={0};fwrite(o,4,10,fo);}}
+  for(int s=0;s<SUB;s++){T+=dt;for(int i=0;i<n;i++){B*q=b+i;if(T<q->t0||q->st==3)continue;if(q->st==0){q->st=1;q->s=9.6f;}
+    float n_[3]={0,0,0};int touch=0;
+    if(q->st==1){/* rotola nello scivolo, con un filo di oscillazione */float el=T-q->t0;float sp=3.15f+.42f*el;q->s-=sp*dt;float ri=.215f,lat=.055f*sinf(el*5.2f+i)*expf(-el*.5f);float dn=sqrtf((ri-q->r)*(ri-q->r)+0.f);float cy=CH[6]+ri+CH[7]*q->s;float ly=-sqrtf(fmaxf(0,dn*dn-lat*lat*(dn>.05f)));if(dn<=.05f)lat=0;for(int k=0;k<3;k++)q->x[k]=CH[k]*(k!=1)-CH[3+k]*q->s+side[k]*lat;q->x[1]=cy+ly;for(int k=0;k<3;k++)q->v[k]=CH[3+k]*sp;q->v[1]=-CH[7]*sp;n_[1]=1;touch=1;if(q->s<=0){q->st=2;touch=0;}}
+    if(q->st==2&&!touch){q->v[1]-=GR*dt;{float r0=sqrtf(q->x[0]*q->x[0]+q->x[2]*q->x[2])+1e-6f,ov=r0-(1.92f-q->r);if(ov>0){float ux=q->x[0]/r0,uz=q->x[2]/r0,vr=q->v[0]*ux+q->v[2]*uz;float f=(340*ov+(vr>0?6*vr:0))*dt;q->v[0]-=ux*f;q->v[2]-=uz*f;if(q->v[1]>0)q->v[1]*=1-8*dt;}}for(int k=0;k<3;k++)q->x[k]+=q->v[k]*dt;float r=sqrtf(q->x[0]*q->x[0]+q->x[2]*q->x[2])+1e-6f;float a=r*100,c=(q->x[1]+1.2f)*100;a=a>258?258:a;c=c<0?0:c>338?338:c;int I=a,J=c;float u=a-I,v=c-J,o[3];for(int k=0;k<3;k++)o[k]=(LU[I][J][k]*(1-v)+LU[I][J+1][k]*v)*(1-u)+(LU[I+1][J][k]*(1-v)+LU[I+1][J+1][k]*v)*u;float l=sqrtf(o[1]*o[1]+o[2]*o[2])+1e-9f;n_[0]=o[1]/l*q->x[0]/r;n_[1]=o[2]/l;n_[2]=o[1]/l*q->x[2]/r;float pen=q->r-o[0];
+     if(pen>-.004f){touch=1;if(pen>0){for(int k=0;k<3;k++)q->x[k]+=n_[k]*pen;}float vn=q->v[0]*n_[0]+q->v[1]*n_[1]+q->v[2]*n_[2];if(vn<0){float e=-vn>.9f?.32f:0;if(-vn>.9f&&T-q->snd>.06){q->snd=T;ev(1,q,-vn);}for(int k=0;k<3;k++)q->v[k]-=(1+e)*vn*n_[k];}
+      /* rotolamento: 2/7 della spinta tangenziale va in rotazione */float gt[3]={0,-GR,0};float gn=-GR*n_[1];for(int k=0;k<3;k++)q->v[k]-=(gt[k]-gn*n_[k])*(2.f/7)*dt;float sp=sqrtf(q->v[0]*q->v[0]+q->v[1]*q->v[1]+q->v[2]*q->v[2])+1e-6f;float dr=(.10f*sp+.34f)*dt;if(q->x[1]<.2f)dr*=.3f;float k_=1-dr/sp;if(k_<0)k_=0;for(int k=0;k<3;k++)q->v[k]*=k_;}
+     if(q->x[1]<-.02f&&q->snd<900){ev(3,q,sqrtf(q->v[0]*q->v[0]+q->v[2]*q->v[2]));q->snd=1000;}if(q->x[1]<-.75f)q->st=3;}
+    if(touch){/* w = n x v / r */float w[3]={(n_[1]*q->v[2]-n_[2]*q->v[1])/q->r,(n_[2]*q->v[0]-n_[0]*q->v[2])/q->r,(n_[0]*q->v[1]-n_[1]*q->v[0])/q->r};float al=q->st==1?1:.05f;for(int k=0;k<3;k++)q->w[k]+=(w[k]-q->w[k])*al;}
+    float*Q=q->q,*w=q->w;float d[4]={-.5f*(w[0]*Q[1]+w[1]*Q[2]+w[2]*Q[3]),.5f*(w[0]*Q[0]+w[1]*Q[3]-w[2]*Q[2]),.5f*(w[1]*Q[0]+w[2]*Q[1]-w[0]*Q[3]),.5f*(w[2]*Q[0]+w[0]*Q[2]-w[1]*Q[1])};float l=0;for(int k=0;k<4;k++){Q[k]+=d[k]*dt;l+=Q[k]*Q[k];}l=1/sqrtf(l);for(int k=0;k<4;k++)Q[k]*=l;}
+   for(int it=0;it<2;it++)for(int i=0;i<n;i++)for(int j=0;j<i;j++){B*p=b+i,*q=b+j;if(p->st!=2||q->st!=2)continue;float d[3],l=0;for(int k=0;k<3;k++){d[k]=p->x[k]-q->x[k];l+=d[k]*d[k];}float R=p->r+q->r;if(l>R*R)continue;l=sqrtf(l)+1e-6f;float mp=p->r*p->r*p->r,mq=q->r*q->r*q->r,ip=mq/(mp+mq),iq=1-ip,vn=0;for(int k=0;k<3;k++){d[k]/=l;p->x[k]+=d[k]*(R-l)*ip*.8f;q->x[k]-=d[k]*(R-l)*iq*.8f;vn+=(p->v[k]-q->v[k])*d[k];}if(vn<0){float J=-1.86f*vn;for(int k=0;k<3;k++){p->v[k]+=d[k]*J*ip;q->v[k]-=d[k]*J*iq;}if(-vn>.12f&&T-p->snd>.05&&T-q->snd>.05){if(p->snd<900)p->snd=T;if(q->snd<900)q->snd=T;ev(2,p,-vn);}}}}}
+ int al=0;double lh=0;for(int i=0;i<n;i++)al+=b[i].st!=3;fprintf(stderr,"rimaste %d\n",al);}

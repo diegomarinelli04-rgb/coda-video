@@ -1,0 +1,66 @@
+# Softisfaction — gestione autonoma dei tre canali
+
+Il 27/12/2026 Diego ha affidato a Claude i tre profili **Softisfaction**: "da ora in poi gestisci tu tutti e tre i social". Claude crea i video e li pubblica da solo, senza chiedere conferma ogni volta.
+
+## Regole di Diego
+- **Instagram e TikTok: 2 video al giorno. YouTube: 1 al giorno.**
+- **Alternare sempre i tipi**, su ogni canale (mai due video dello stesso tipo di fila sullo stesso canale) e **ogni giorno video diversi**: mai lo stesso meccanismo con solo un colore cambiato.
+- Tipi che gli piacciono: (A) **cerchio che esplode** (forbici, laser: "erano carini"), (B) **i più rilassanti possibili** (biglie, morbidi), (C) **gara di 3 biglie** rossa, blu e verde: "scegli quella che vince", rilassante, con discese e tunnel, percorso diverso ogni volta.
+- **Non troppo statici**: qualcosa di nuovo deve succedere ogni 2-3 secondi.
+- Realistici, naturali, alta qualità. Bocciati: l'hamburger ("già fatto da altri"), la cascata di lame ("poco realistico, troppo schematico"). Il laser da solo gli era sembrato "poco soddisfacente", poi l'ha rivalutato: serve contatto, peso, crescendo, esplosione.
+- **Niente musica e niente voce**: solo suoni che nascono dagli oggetti (legno, vetro, tagli, note intonate). Scritte corte **in inglese**.
+- Temi universali: niente su Diego, la sua famiglia o luoghi suoi. Niente personaggi o marchi famosi.
+- Solo codice: mai generatori a pagamento (ElevenLabs, vidIQ, Higgsfield, Kling).
+- Niente promesse false nei testi (se dici "2,000" devono essere 2.000).
+
+## Canali (connettore **Buffer**, organizzazione `6b1ecdb0165f42d624e61491`, Europe/Rome) — NON Buffer_Daily_Why
+- Instagram **softisfaction** `6b1ed01fce80d47a499f6ef3` → `metadata.instagram = {type:"reel", shouldShareToFeed:true}`
+- TikTok **softisfaction** `6b1ed04ece80d47a499f76e0` → nessun metadata
+- YouTube **Softisfaction | Relaxing Videos** `6b1ed14ece80d47a499f9992` → `metadata.youtube = {type:"short", title, categoryId:"24", privacy:"public", madeForKids:false}`
+- Massimo 10 post programmati per canale. **YouTube: 1 Short ogni 24 ore scorrevoli**: ogni uscita almeno 24 ore e qualche minuto dopo la precedente.
+
+## Orari
+Instagram e TikTok verso le 13:00-13:30 e le 20:15-21:00; YouTube tra le 19:15 e le 21:30, minuti non tondi. Una volta a settimana guarda `list_posts` con `includeMetrics` e sposta gli orari e i tipi verso quello che rende di più (scrivilo nel registro).
+
+## Cosa fare a ogni esecuzione
+1. Leggi questo file. `list_posts` (scheduled, sending, error, sent) sui tre canali: trova i buchi dei **prossimi 3 giorni** e l'ultimo tipo uscito su ogni canale. Se è già tutto pieno, non creare niente.
+2. Crea fino a **2 video nuovi** di due tipi diversi. Parti dal kit ma **cambia davvero**: pista, materiali, oggetto, meccanismo, colori, luce. Guarda il registro per non ripeterti.
+3. Prima del render completo guarda 3-4 fotogrammi. Dopo, controlla: 1080x1920, 60 fps, 15-40 s, audio tra -18 e -13 LUFS con picco sotto -0,5 dB, nessun oggetto che esce, si incastra o attraversa altro, scritte leggibili, niente nei 120 px in alto e nei 300 px in basso che sia importante.
+4. Carica i file su Buffer (vedi sotto) e programma. Video da tenere sotto 60 MB.
+5. Aggiorna il registro qui sotto, commit e push su `main` (solo codice e testo, **mai i video**).
+6. Messaggio breve a Diego: cosa esce, quando, eventuali problemi.
+
+### Caricare i video senza riempire il repo
+I video vanno su un ramo a parte che viene riscritto ogni volta, così l'archivio non cresce:
+```
+rm -rf /tmp/media && mkdir /tmp/media && cd /tmp/media && git init -q -b softisfaction-media && cp <video>.mp4 . && git add . && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "video del giorno"
+git push -f https://github.com/diegomarinelli04-rgb/coda-video softisfaction-media
+```
+Poi `upload_asset` con `url = https://raw.githubusercontent.com/diegomarinelli04-rgb/coda-video/softisfaction-media/<video>.mp4` e `list_assets` finché è `ready`. Buffer si copia il file: dopo, il ramo si può riscrivere. (Non forzare mai push su `main`.) Diego non vuole le finestre di conferma: usa questa via, non `upload_client_file`.
+
+### Testi
+Una frase-gancio corta in inglese + 1 emoji, poi `#satisfying #oddlysatisfying #relaxing #asmr #simulation` (gare: `#marblerace` al posto di `#simulation`; YouTube aggiunge `#shorts`). Copertina: `assets.video.metadata.thumbnailOffset` in millisecondi, su un momento pieno. Titolo YouTube = la frase-gancio.
+
+## Il kit (Python + C, 2 CPU, niente GPU; tutto provato da zero il 27/12/2026)
+Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, scikit-image, ffmpeg.
+
+- **`kit/gara/`** (tipo C) — il più comodo per avere varietà. `python3 make.py <numero|mano> uscita.mp4 '<json>'` fa tutto (~5 min): crea la pista dal numero, prova centinaia di gare, sceglie la più combattuta, cuoce luce e ombre, renderizza, fa i suoni. Json: `n` gare da provare, `still:1` solo fotogrammi in `t.jpg` (fallo sempre prima), `gx`,`gy` spostano le ombre delle foglie, `cfg`: `wood` 0 noce / 1 chiaro / 2 rossiccio, `wall` due colori del muro (interi 0xRRGGBB), `sun` direzione della luce, `eye`/`tgt`/`wid` inquadratura. Piste già viste che funzionano: 20, 22, 21, 26, 28, 33 (evita 29). Per piste davvero nuove scrivi una funzione come `course()` in `race.py` con `ramp`, `tunnel`, `pegs`, `box`, `stop`, `gate`; idee: scivolo a spirale, altalena, imbuto a ciotola, mulino, bivio con due tunnel, cascata d'acqua a lato. Non promettere mai un vincitore: è la fisica a decidere.
+- **`kit/cerchio_forbici/`, `kit/cerchio_laser/`** (tipo A) — `bash ../cerchio.sh` elenca i semi con la durata, `bash ../cerchio.sh SEME uscita.mp4` fa il video. `sim.c` = fisica e tagli, `render.c` = disegno, `lib.py` = scritte ed esplosione, `audio.py` = suoni. Per un video nuovo **cambia il meccanismo**: ghigliottina, elica, denti di sega sul bordo, martello, spilli che bucano bolle, bacchetta che gira, cerchio che si stringe, palline che cambiano forma (cubi, gocce, frutta tagliata).
+- **`kit/pistoni_seghe/`** (tipo A) — stessa procedura, dentro una vasca con pistoni e seghe.
+- **`kit/ciotola/`** (tipo B) — `bash run.sh` cerca i semi buoni, `bash run.sh SEME uscita.mp4`. Biglie di vetro in una ciotola di legno, luce tra le foglie. Varianti: pietra, sabbia, acqua, candela di sera, pioggia su foglie.
+- **`kit/soft_ciambella/`** (tipo B) — `bash run.sh` (anteprima `ts.jpg`), `bash run.sh uscita.mp4`. Oggetto lucido che cade a 0/25/50/75/100% di morbidezza. Cambia oggetto, forma della base (`pre.py`), materiali (`r8.c`).
+
+## In magazzino (già pronti, da usare per riempire i buchi)
+(vedi registro, righe "pronto")
+
+## Registro
+| Data uscita | Canali | Tipo | Video | Note |
+|---|---|---|---|---|
+| 27/12 18:19 | IG, TT, YT | B | Biglie nella ciotola di legno | "Watch until the last marble drops" |
+| 28/12 13:17 (YT 19:17) | IG, TT, YT | A | Tre forbici, 2.000 palline | |
+| 28/12 20:47 (YT 29/12 19:33) | IG, TT, YT | B | Ciambella oro rosa su marmo nero, 0-100% soft | |
+| 29/12 13:09 | IG, TT | A | Pistoni e seghe, 1.000 palline | asset `6b314b8f2e3fff490bfb92f0`; **pronto per YouTube**: "From 1 ball to 1,000. Wait for the end 👀" |
+| 29/12 20:41 | IG, TT | B | Palla d'oro su griglia di marmo verde, 0-100% soft | asset `6b314b6631d7481c3e974cd4`; **pronto per YouTube**: "Solid gold… until it isn't ✨" |
+| 30/12 13:21 (YT 19:49) | IG, TT, YT | A | Laser, 2.000 palline | |
+| 30/12 20:33 (YT 31/12 20:03) | IG, TT, YT | C | Gara 01: noce e bambù, pioli, 3 tunnel (vince BLU) | pista `mano` |
+| — | — | C | Gara 02: legno chiaro su muro salvia, scalini e bivio (vince VERDE) | **pronto**, asset `6b31513a31be2c2330812756`, copertina 1200 ms; non ancora programmato (pista 22) |
