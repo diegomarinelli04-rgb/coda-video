@@ -49,8 +49,19 @@ Quasi ogni giorno costruisci **un motore nuovo** (o una variante vera) e salvalo
 - YouTube **Softisfaction | Relaxing Videos** `6b1ed14ece80d47a499f9992` → `metadata.youtube = {type:"short", title, categoryId:"24", privacy:"public", madeForKids:false}`
 - Massimo 10 post programmati per canale. **YouTube: 1 Short ogni 24 ore scorrevoli**: ogni uscita almeno 24 ore e qualche minuto dopo la precedente.
 
-## Orari
-Instagram e TikTok verso le 13:00-13:30 e le 20:15-21:00; YouTube tra le 19:15 e le 21:30, minuti non tondi. Una volta a settimana guarda `list_posts` con `includeMetrics` e sposta gli orari e i tipi verso quello che rende di più (scrivilo nel registro).
+## Orari (scelti il 27/12/2026: devono andare bene per l'Italia E per l'America)
+| | Ora italiana | New York | Los Angeles | Perché |
+|---|---|---|---|---|
+| IG + TikTok, 1° video | **20:00** | 14:00 | 11:00 | sera in Italia, primo pomeriggio negli USA |
+| IG + TikTok, 2° video | **01:00** (notte dopo) | 19:00 | 16:00 | sera americana; in Italia lo trovano al mattino |
+| YouTube Shorts | **22:00** circa | 16:00 | 13:00 | fascia forte degli Shorts negli USA, divano in Italia |
+
+- Tieni questi orari **regolari**. YouTube va spostato di **3 minuti in avanti ogni giorno** (22:00, 22:03, 22:06…) per rispettare le 24 ore scorrevoli; se un giorno salta, riparti da 22:00.
+- Il giorno del canale va dalle 20:00 all'01:00 della notte dopo: quei due video devono essere di trend diversi.
+- Quando negli USA cambia l'ora legale (14/3/2027) e in Italia no (fino al 28/3/2027), tieni ferma l'ora di New York.
+- Ogni lunedì confronta le visualizzazioni per orario con `list_posts` (`sent`, `includeMetrics`). Con almeno 10 video usciti per fascia, sposta quella più debole di un'ora e scrivilo qui.
+- I video già programmati "pistoni", "palla d'oro" e "laser" ripetono i trend 1 e 3: se hai pronto un trend nuovo e bello, mettilo al loro posto e **spostali più avanti** (con `edit_post`), senza cancellarli.
+- Dati del vecchio profilo (dicembre 2026, storie horror, pochi video): su Instagram e TikTok i video usciti tra le 18 e le 21 hanno fatto in genere più di quelli usciti tra le 14 e le 16. TikTok da Buffer qui funziona (115-595 visualizzazioni).
 
 ## Cosa fare a ogni esecuzione
 1. Leggi questo file. `list_posts` (scheduled, sending, error, sent) sui tre canali: trova i buchi dei **prossimi 3 giorni** e l'ultimo tipo uscito su ogni canale. Se è già tutto pieno, non creare niente.
@@ -86,11 +97,11 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 ## Registro
 | Data uscita | Canali | Tipo o n. trend | Video | Note |
 |---|---|---|---|---|
-| 27/12 18:19 | IG, TT, YT | B | Biglie nella ciotola di legno | "Watch until the last marble drops" |
-| 28/12 13:17 (YT 19:17) | IG, TT, YT | A | Tre forbici, 2.000 palline | |
-| 28/12 20:47 (YT 29/12 19:33) | IG, TT, YT | B | Ciambella oro rosa su marmo nero, 0-100% soft | |
-| 29/12 13:09 | IG, TT | A | Pistoni e seghe, 1.000 palline | asset `6b314b8f2e3fff490bfb92f0`; **pronto per YouTube**: "From 1 ball to 1,000. Wait for the end 👀" |
-| 29/12 20:41 | IG, TT | B | Palla d'oro su griglia di marmo verde, 0-100% soft | asset `6b314b6631d7481c3e974cd4`; **pronto per YouTube**: "Solid gold… until it isn't ✨" |
-| 30/12 13:21 (YT 19:49) | IG, TT, YT | A | Laser, 2.000 palline | |
-| 30/12 20:33 (YT 31/12 20:03) | IG, TT, YT | C | Gara 01: noce e bambù, pioli, 3 tunnel (vince BLU) | pista `mano` |
-| — | — | C | Gara 02: legno chiaro su muro salvia, scalini e bivio (vince VERDE) | **pronto**, asset `6b31513a31be2c2330812756`, copertina 1200 ms; non ancora programmato (pista 22) |
+| 27/12 18:19 | IG, TT, YT | 4 | Biglie nella ciotola di legno | "Watch until the last marble drops" |
+| 28/12 01:00 | IG, TT | 2 | Gara 02: legno chiaro su muro salvia, scalini e bivio (vince VERDE) | pista 22, asset `6b31513a31be2c2330812756`; non ancora su YouTube |
+| 28/12 20:00 (YT 22:00) | IG, TT, YT | 1 | Tre forbici, 2.000 palline | |
+| 29/12 01:00 (YT 29/12 22:03) | IG, TT, YT | 3 | Ciambella oro rosa su marmo nero | |
+| 29/12 20:00 | IG, TT | 1 | Pistoni e seghe, 1.000 palline | asset `6b314b8f2e3fff490bfb92f0`; pronto per YouTube: "From 1 ball to 1,000. Wait for the end 👀" |
+| 30/12 01:00 | IG, TT | 3 | Palla d'oro su griglia di marmo verde | asset `6b314b6631d7481c3e974cd4`; pronto per YouTube: "Solid gold… until it isn't ✨" |
+| 30/12 20:00 (YT 31/12 22:09) | IG, TT, YT | 1 | Laser, 2.000 palline | |
+| 31/12 01:00 (YT 30/12 22:06) | IG, TT, YT | 2 | Gara 01: noce e bambù, pioli, 3 tunnel (vince BLU) | pista `mano` |
