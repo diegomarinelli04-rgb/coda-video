@@ -28,7 +28,7 @@ Regole pratiche:
 "L'importante è che all'inizio attiri", "cerca di variare i finali… sempre in loop", "varia al massimo", "fluidità tale che sembrano creati da umani con una mente loro". Prima di costruire un video scegli **una partenza e un finale non usati negli ultimi 5 video** (colonna Note del registro) e scrivili nel registro.
 
 **Partenze (primi 1-6 secondi):**
-- P1 *Mancata per un pelo*: lame, pistoni, pinze ci provano 3-5 volte in 5-6 s e sbagliano di pochissimo, rallentatore e zoom sull'attimo. È quella che secondo Diego attira di più nei video del cerchio, ma **non sempre**: al massimo 1 video su 4.
+- P1 *Mancata per un pelo*: nei primi 4-6 s lame, pistoni o pinze sbagliano di poco. **Deve essere naturale** (Diego, 28/12: la prima versione era "troppo forzata"): gli attrezzi vanno per conto loro col proprio ritmo, non inseguono la palla e non scattano apposta; **niente** rallentatore, zoom, scintille, contatore delle mancate o scritte che lo spiegano. Si simulano centinaia di migliaia di partite e si tiene quella in cui succede da sé. Al massimo 1 video su 4.
 - P2 *Subito il momento più bello*: si parte dalla scena più spettacolare (oro che cola, taglio, crollo).
 - P3 *Riesce al primo colpo*: incastro o taglio perfetto già nel primo secondo, poi sempre più difficile.
 - P4 *Scelta*: quale vince? quale regge? Rosso, blu o verde.
@@ -40,6 +40,8 @@ Regole pratiche:
 
 **Finali in loop** (la pallina rossa che si avvicina alla camera è **vietata**: era in tutti i video del cerchio):
 - F1 il tempo si riavvolge e tutto rientra nell'oggetto iniziale · F2 i pezzi piovono e ricompongono la scena di partenza · F3 il fondo si apre, tutto scola via e ne resta uno · F4 la camera entra in un pezzo e dentro c'è la scena iniziale · F5 una lama o una mano di sabbia pulisce lo schermo · F6 i pezzi si fondono in uno solo · F7 il finale è il contrario dell'inizio (da liquido a solido) · F8 il ciclo non finisce mai: il gesto si riattacca a se stesso · F9 passa un'ombra o un'onda di luce e dietro si ricomincia.
+
+**Mai forzare la mano** (Diego, 28/12): lo spettatore non deve accorgersi che la scena è stata pilotata. Niente effetti che sottolineano il momento, le cose devono succedere e basta.
 
 **Ritmo umano:** niente gesti a orologeria. Le cose accelerano, esitano, sbagliano, si riposano; un rallentatore solo quando conta; suoni con piccole differenze di volume e altezza; la camera respira appena. Taglia ogni secondo in cui non succede niente: meglio 12-25 s densi che 30 con pause.
 
@@ -111,7 +113,7 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 
 - **`kit/gara/`** (tipo C) — il più comodo per avere varietà. `python3 make.py <numero|mano> uscita.mp4 '<json>'` fa tutto (~5 min): crea la pista dal numero, prova centinaia di gare, sceglie la più combattuta, cuoce luce e ombre, renderizza, fa i suoni. Json: `n` gare da provare, `still:1` solo fotogrammi in `t.jpg` (fallo sempre prima), `gx`,`gy` spostano le ombre delle foglie, `cfg`: `wood` 0 noce / 1 chiaro / 2 rossiccio, `wall` due colori del muro (interi 0xRRGGBB), `sun` direzione della luce, `eye`/`tgt`/`wid` inquadratura. Piste già viste che funzionano: 20, 22, 21, 26, 28, 33 (evita 29). Per piste davvero nuove scrivi una funzione come `course()` in `race.py` con `ramp`, `tunnel`, `pegs`, `box`, `stop`, `gate`; idee: scivolo a spirale, altalena, imbuto a ciotola, mulino, bivio con due tunnel, cascata d'acqua a lato. Non promettere mai un vincitore: è la fisica a decidere.
 - **`kit/cerchio_forbici/`, `kit/cerchio_laser/`** (tipo A) — `bash ../cerchio.sh` elenca i semi con la durata, `bash ../cerchio.sh SEME uscita.mp4` fa il video. `sim.c` = fisica e tagli, `render.c` = disegno, `lib.py` = scritte ed esplosione, `audio.py` = suoni. Per un video nuovo **cambia il meccanismo**: ghigliottina, elica, denti di sega sul bordo, martello, spilli che bucano bolle, bacchetta che gira, cerchio che si stringe, palline che cambiano forma (cubi, gocce, frutta tagliata).
-- **`kit/cerchio_mancate/`** (trend 1, partenza P1, finale F1) — `bash run.sh` elenca le partenze buone, `bash run.sh SEME uscita.mp4` fa il video. Le forbici aspettano la palla e scattano solo se la mancano di pochi pixel (`prova` in `sim.c`), poi il primo taglio, 2.000 palline, esplosione e tempo che torna indietro. Lo stesso trucco (provare in anticipo e scegliere il momento) serve per pistoni, pinze, ghigliottine.
+- **`kit/cerchio_mancate/`** (trend 1, partenza P1, finale F1) — `bash run.sh` elenca le partite buone (seme, mancate, primo taglio, durata), `bash run.sh SEME uscita.mp4` fa il video. Tre forbici con ritmo proprio e irregolare; si cercano 300.000 partite e si sceglie quella in cui la palla sfugge 3-5 volte da sola. Poi 2.000 palline, esplosione e tempo che torna indietro. Vale per ogni altro attrezzo: cercare la partita, mai pilotarla.
 - **`kit/rimonta_soft.py`** — rimonta i video 0-100% già fatti cambiando ordine e tagliando le pause, con dissolvenze pulite e loop.
 - **`kit/musica/`** (trend 5) — `bash run.sh uscita.mp4` (~3 min). Una biglia suona una melodia rimbalzando su barre di ceramica che si colorano. `song.py`: note, tempo, file di barre, traiettoria; lanciato da solo stampa i punti in cui la palla attraversa qualcosa (devono restare sopra -0,02). `film.py`: muro, colori, scritte. Prima del render guarda qualche fotogramma con `film.frame(i)` dopo `python3 bake.py 25`.
 - **`kit/disegno/`** (trend 10) — `bash run.sh uscita.mp4` (~12 min: lancialo in sottofondo). 530 biglie cadono a pioggia e formano un disegno dal basso. La caduta si simula prima, poi ogni biglia prende il colore del punto in cui finirà. In `film.py` cambia la forma (`pol` = contorno) e i colori (`C_`, tavolozza in `r.c` TINT/SW1/SW2, 7 colori); `scegli.py` trova la caduta più pulita; `scena.py` vasca, pioli, numero di biglie. Cancella `out.bin` per una caduta nuova.
@@ -130,7 +132,8 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 |---|---|---|---|---|
 | 27/12 18:19 | IG, TT, YT | 4 | Biglie nella ciotola di legno | "Watch until the last marble drops" |
 | 28/12 01:00 (YT 05/01 22:24) | IG, TT, YT | 2 | Gara 02: legno chiaro su muro salvia, scalini e bivio (vince VERDE) | P4; pista 22, asset `6b31513a31be2c2330812756` |
-| 28/12 20:00 (YT 22:00) | IG, TT, YT | 1 | Tre forbici che mancano la pallina 4 volte, poi 2.000 palline | P1, F1; asset `6b324e32923432d2f63bcfb4` (rifatto il 28/12, seme 617) |
+| 28/12 20:00 | IG, TT | 1 | Tre forbici che mancano la pallina 4 volte in modo naturale, poi 2.000 palline | P1, F1; asset `6b32a0106955cd125531b127`, seme 182587 |
+| 28/12 18:25 | YT | 1 | Stessa idea, prima versione con rallentatore (giudicata troppo forzata) | https://www.youtube.com/shorts/bI3_OUfU47c; non riusare |
 | 29/12 01:00 (YT 29/12 22:03) | IG, TT, YT | 3 | Ciambella oro rosa su marmo nero, montaggio veloce (11,6 s) | F8; asset `6b324eeb2c1cb6480d44c3de` |
 | 29/12 20:00 (YT 01/01 22:12) | IG, TT, YT | 5 | Biglia che suona l'Inno alla gioia su 30 barre che diventano arcobaleno | asset `6b315592c2cd4dec1cd78cd4` |
 | 30/12 01:00 (YT 04/01 22:21) | IG, TT, YT | 3 | Palla d'oro su marmo verde **al contrario**, da 100% liquida a 0% solida | P2, F7; asset `6b324eec2c1cb6480d44c3e1` |

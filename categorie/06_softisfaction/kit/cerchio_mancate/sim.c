@@ -55,12 +55,13 @@ void dump(int phase,double te,double hero){nf++;if(quiet)return;int c=0;
   if(q->s<1){float s=sm(q->s),R=q->R0+(q->rc-q->R0)*s,o=.45f*q->R0*(1-s);wr(q->x-q->nx*o,q->y-q->ny*o,R,q->col,(R+2)*s+(1-s),q->nx,q->ny,0,0,0);}else wr(q->x,q->y,q->r,q->col,99,1,0,0,q->vx,q->vy);c++;}
  float m[16]={(float)TV,(float)n,(float)c,th[0],th[1],th[2],mM[0],mM[1],mM[2],(float)phase,(float)te,(float)hero,mM[3]};fwrite(m,4,16,fm);}
 
+double pk[3];unsigned long long s2;static double r2(){s2^=s2<<13;s2^=s2>>7;s2^=s2<<17;return (s2%100003)/100003.;}static void ritmo(int k){double m=1-.42*sm((T-5.5)/6);pk[k]=(.88+.34*r2())*m;}
 static unsigned long long SD0=88172645463325252ULL;static float dt=1.f/(FPS*SUB);
-void reset(long seed){sd=SD0+(unsigned long long)seed*7919;for(int i=0;i<20;i++)rf();n=0;np=0;T=TV=0;nf=0;for(int k=0;k<3;k++){ph[k]=.55;th[k]=OPEN;tv[k]=0;}
+void reset(long seed){sd=SD0+(unsigned long long)seed*7919;for(int i=0;i<20;i++)rf();n=0;np=0;T=TV=0;nf=0;s2=seed*2654435761ULL+12345;for(int k=0;k<9;k++)r2();for(int k=0;k<3;k++){ritmo(k);ph[k]=.52+.30*r2()-.28*k;th[k]=OPEN;tv[k]=0;}
  float a0=rf()*6.2831853f;b[n++]=(B){.x=CX,.y=CY,.vx=cosf(a0)*SP,.vy=sinf(a0)*SP,.r=62,.rc=62,.R0=62,.age=9,.s=1,.nx=1,.snd=-1};}
 int att=1,trg=-1;/* att: all'inizio le forbici aspettano la palla e scattano quando trg le chiama */
 int shutk;/* forbice che si e chiusa in questo passo */
-void adv(int closing,float jit,int cutting){double per=.82-.34*sm((T-5)/7);shutk=-1;for(int k=0;k<3;k++){float v;if(closing){v=th[k]+dt*2;if(v>OPEN)v=OPEN;}else{double o=ph[k];ph[k]+=dt;if(att){if(ph[k]>=.55)ph[k]=.55;if(trg==k){ph[k]=0;o=per;}}else{if(n<400&&ph[k]>.44&&ph[k]<per)for(int i=0;i<n;i++){B*q=b+i;if(q->age<COOL)continue;float ux=-cosf(ANG[k]),uy=-sinf(ANG[k]),X=q->x-CX+ux*RR,Y=q->y-CY+uy*RR,t=(X*ux+Y*uy)/LB,d=fabsf(X*uy-Y*ux)/LB;if(t>.45f&&t<.95f&&d<t*.34f){ph[k]=per;break;}}if(ph[k]>=per)ph[k]-=per;}v=tf(ph[k]);if(ph[k]>=0&&(o<0||o>ph[k]))ev(3,540+300*cosf(ANG[k]),k,1);if(o<.075&&ph[k]>=.075)shutk=k;if(o<.17&&ph[k]>=.17)ev(4,540+300*cosf(ANG[k]),k,1);}tv[k]=(v-th[k])/dt;th[k]=v;}step(dt,jit,cutting);T+=dt;}
+void adv(int closing,float jit,int cutting){double per=.82-.34*sm((T-5)/7);shutk=-1;for(int k=0;k<3;k++){float v;if(closing){v=th[k]+dt*2;if(v>OPEN)v=OPEN;}else{double o=ph[k];ph[k]+=dt;{per=pk[k];if(n>1&&n<400&&ph[k]>.47&&ph[k]<per)for(int i=0;i<n;i++){B*q=b+i;if(q->age<COOL)continue;float ux=-cosf(ANG[k]),uy=-sinf(ANG[k]),X=q->x-CX+ux*RR,Y=q->y-CY+uy*RR,t=(X*ux+Y*uy)/LB,d=fabsf(X*uy-Y*ux)/LB;if(t>.45f&&t<.95f&&d<t*.34f){ph[k]=per;break;}}if(ph[k]>=per){ph[k]-=per;ritmo(k);}}v=tf(ph[k]);if(ph[k]>=0&&(o<0||o>ph[k]))ev(3,540+300*cosf(ANG[k]),k,1);if(o<.075&&ph[k]>=.075)shutk=k;if(o<.17&&ph[k]>=.17)ev(4,540+300*cosf(ANG[k]),k,1);}tv[k]=(v-th[k])/dt;th[k]=v;}step(dt,jit,cutting);T+=dt;}
 /* distanza bordo palla - lame, e posizione lungo la lama */
 float gap(int k,B*q,float*tl){float ux=-cosf(ANG[k]),uy=-sinf(ANG[k]);float px=CX-ux*RR,py=CY-uy*RR;float t=(q->x-px)*ux+(q->y-py)*uy;*tl=t/LB;float tc=t<0?0:t>LB?LB:t;return hypotf(q->x-px-ux*tc,q->y-py-uy*tc)-q->r-16*powf(1-tc/LB,.75f);}
 #define NMX 32
@@ -70,22 +71,18 @@ void save(St*s){s->b0=b[0];s->n=n;s->np=np;memcpy(s->ph,ph,sizeof ph);memcpy(s->
 void load(St*s){b[0]=s->b0;n=s->n;np=s->np;memcpy(ph,s->ph,sizeof ph);memcpy(th,s->th,sizeof th);memcpy(tv,s->tv,sizeof tv);sd=s->sd;T=s->T;}
 /* prova: se la forbice k scatta adesso, la palla si salva? restituisce la distanza alla chiusura, -1 se viene tagliata, 999 se troppo lontana */
 float prova(int k){St s;save(&s);float r=999;int pre=0;{float t;gap(k,b,&t);}for(int i=0;i<(int)(.12*FPS*SUB);i++){trg=i?-1:k;adv(0,0,1);if(n>1){r=-1;break;}if(shutk==k){float t;float g=gap(k,b,&t);r=t>.35f&&t<1.42f?g:999;}}trg=-1;load(&s);return r;}
-double teaser(long seed,double lim){reset(seed);quiet=1;att=1;nm=ntr=0;unsigned long long h=seed*2654435761ULL;
-#define HR (h^=h<<13,h^=h>>7,h^=h<<17,(h%10007)/10007.f)
- for(int i=0;i<5;i++)(void)HR;double nxt=.10;float want=6+20*HR;int lastk=-1;long st=0;while(T<lim+4&&nm<NMX-1){trg=-1;int fin=T>lim;
-  if(T>=nxt&&st%4==0)for(int k=0;k<3;k++){if(ph[k]<.5499)continue;float t,g=gap(k,b,&t);if(g>230||t<.3f||t>1.75f)continue;if(!fin&&k==lastk&&HR<.6f)continue;float r=prova(k);if(fin?r==-1:(r>1.5f&&r<want)){trg=k;tst[ntr]=st;tk[ntr++]=k;lastk=k;nxt=T+.42+.50*HR;want=5+22*HR;break;}}
-  adv(0,0,1);st++;if(n>1)return T;if(shutk>=0){float t;nt[nm]=T;ng[nm]=gap(shutk,b,&t);nx_[nm]=(CX+cosf(ANG[shutk])*(RR-LB))*.86f+.14f*b[0].x;ny_[nm]=(CY+sinf(ANG[shutk])*(RR-LB))*.86f+.14f*b[0].y;nm++;}}return -1;}
+double teaser(long seed,double lim){reset(seed);quiet=1;nm=ntr=0;while(T<lim){adv(0,0,1);if(n>1)return T;if(shutk>=0&&nm<NMX){float t,g=gap(shutk,b,&t);if(g<44&&t>.35f&&t<1.42f){nt[nm]=T;ng[nm]=g;nm++;}}}return -1;}
 int cz(const void*a,const void*c){float d=((B*)a)->z-((B*)c)->z;return d<0?-1:d>0;}
 int main(int ac,char**av){
- if(!strcmp(av[1],"cerca")){long N=atol(av[2]);for(long s=1;s<=N;s++){double tc=teaser(s,3.4);if(tc<3.3||tc>4.2||nm<4)continue;double g=nt[0];int m=nm;for(int i=1;i<m;i++)if(nt[i]-nt[i-1]>g)g=nt[i]-nt[i-1];if(tc-nt[m-1]>g)g=tc-nt[m-1];int u=0;float q=0;for(int i=0;i<m;i++){u|=1<<tk[i];q+=ng[i];}if(u!=7||nt[0]>.75)continue;printf("%ld %.2f %d %.2f %.1f\n",s,tc,m,g,q/m);}return 0;}
- long seed=atol(av[1]);int solo=ac>2;double tcut=teaser(seed,3.4);int M_=nm;reset(seed);quiet=solo;att=1;long st=0;int it_=0;if(!quiet){fe=fopen("ev.bin","wb");fb=fopen("balls.bin","wb");fm=fopen("meta.bin","wb");}
+ if(!strcmp(av[1],"cerca")){long A=atol(av[2]),N=atol(av[3]);for(long s=A;s<=N;s++){double tc=teaser(s,5.9);if(tc<3.7||nm<3)continue;double g=nt[0]*.8;for(int i=1;i<nm;i++)if(nt[i]-nt[i-1]>g)g=nt[i]-nt[i-1];if(tc-nt[nm-1]>g)g=tc-nt[nm-1];float q=0;for(int i=0;i<nm;i++)q+=ng[i];if(g>1.7)continue;printf("%ld %.2f %d %.2f %.1f\n",s,tc,nm,g,q/nm);}return 0;}
+ long seed=atol(av[1]);int solo=ac>2;double tcut=teaser(seed,9);int M_=nm;reset(seed);quiet=solo;att=1;long st=0;int it_=0;if(!quiet){fe=fopen("ev.bin","wb");fb=fopen("balls.bin","wb");fm=fopen("meta.bin","wb");}
  double t1=-1,tc=-1,t100=0;float slow=0,acc=0;int miss=0;
  for(;;){dump(t1>=0,t1>=0?TV-t1:0,0);float jit=0;if(t1>=0){float a=(TV-t1)/1.5f;if(a>=1)break;jit=40*a;}
-  float want=0;int nn=-1;if(n==1)for(int i=0;i<M_;i++)if(T>nt[i]-.13&&T<nt[i]+.07){want=1;nn=i;}
-  if(n==1&&T>tcut-.12){want=1;nn=-2;}
+  float want=0;int nn=-1;
+  (void)tcut;
   slow+=(want-slow)*(want?.45f:.16f);mM[1]=slow;if(nn>=0){mM[2]+=(nx_[nn]-mM[2])*(slow<.5?1:.3f);mM[3]+=(ny_[nn]-mM[3])*(slow<.5?1:.3f);}else if(nn==-2){mM[2]+=(b[0].x-mM[2])*.3f;mM[3]+=(b[0].y-mM[3])*.3f;}
-  float sp=n==1?1-.74f*slow:n<30?1.35f:1.25f;acc+=SUB*sp;int S=acc;acc-=S;
-  for(int s=0;s<S;s++){TV+=1./FPS/S;int n0=n;trg=-1;if(att&&it_<ntr&&tst[it_]==st)trg=tk[it_++];adv(t1>=0,jit,t1<0);st++;if(n0==1&&n>1){att=0;for(int k=0;k<3;k++)if(ph[k]>=.5499)ph[k]=.55+.14*((k+tk[ntr-1])%3);tc=TV;ev(10,b[0].x,miss,1);}if(miss<M_&&T>=nt[miss]-1e-6&&n==1){ev(9,nx_[miss],miss,ng[miss]);miss++;mM[0]=miss;}if(n>=100&&t100==0)t100=TV;}
+  float sp=n==1?1.f:1+.32f*sm((TV-tc)/2.5);acc+=SUB*sp;int S=acc;acc-=S;
+  for(int s=0;s<S;s++){TV+=1./FPS/S;int n0=n;adv(t1>=0,jit,t1<0);st++;if(n0==1&&n>1){tc=TV;ev(10,b[0].x,miss,1);}if(miss<M_&&T>=nt[miss]-1e-6&&n==1){ev(9,nx_[miss],miss,ng[miss]);miss++;mM[0]=miss;}if(n>=100&&t100==0)t100=TV;}
   if(n>=NMAX&&t1<0){t1=TV;for(int i=0;i<6;i++){double q=TV;TV=t1+(double[]){0.02,.38,.70,.95,1.14,1.30}[i];ev(7,540,0,i);TV=q;}}if(TV>40){printf("%ld timeout n=%d\n",seed,n);return 0;}}
  ev(8,540,0,1);double t2=TV;
  for(int i=0;i<n;i++){float dx=b[i].x-CX,dy=b[i].y-CY,d=hypotf(dx,dy)+8;float a=atan2f(dy,dx)+(rf()-.5f)*.5f;float v=260+rf()*1500+d*1.5f;b[i].vx=cosf(a)*v;b[i].vy=sinf(a)*v*1.2f;b[i].z=0;b[i].vz=-700+rf()*2100;b[i].r=b[i].rc;b[i].nx=b[i].x;b[i].ny=b[i].y;}

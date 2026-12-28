@@ -46,8 +46,6 @@ def scene(i):
         pulse=0.;u=0
         if ph==1: u=m[10]/1.5;pulse=.15+.85*u*(.6+.4*np.sin(m[10]*34))
         m=m.copy();m[11]=0;L.render(up(o),fp(b),int(cn[i]),fp(m),F(fl),F(pulse))
-        if i<TC+40: sparks(o,i)
-        o=zoom(o,m)
         if ph==1: o=shift(o,shk[i]*8*u*u)
         if TC<=i<TC+16: o=shift(o,shk[i]*5*np.exp(-(i-TC)/5))
         return o
@@ -65,11 +63,7 @@ def scene(i):
 F0=None
 def text(o,i):
     m=M[i];n=int(m[1]);ph=int(m[9])
-    if i<TC:
-        put(o,head0,150,(255,255,255));k=int(m[6])
-        if k: j=[q for q in MI if q<=i][-1];put(o,missed(k),236,(255,205,96),1+.22*np.exp(-(i-j)/5))
-        return o
-    put(o,head,150,(255,255,255),1+.18*np.exp(-(i-TC)/5) if i<TC+30 else 1);j=i
+    put(o,head,150,(255,255,255),1);j=i
     while j>0 and j>i-14 and M[j,1]==M[i,1]: j-=1
     pop=1+.10*np.exp(-(i-j)/4) if (1<n<400 and ph==0) else 1
     if ph==1: pop=1.07+.05*np.sin(m[10]*30)

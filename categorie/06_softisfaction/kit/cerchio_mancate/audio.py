@@ -64,7 +64,6 @@ def opn():
 op=opn()
 TC=float(E[E[:,1]==10][0,0]);NM=E[E[:,1]==9]
 for T,ty,x,r,_ in E[(E[:,1]==3)|(E[:,1]==4)]:
-    if T<TC+.02: continue
     if ty==3: mach.add(T,sn[int(r)],.20,pan(x))
     else: mach.add(T,op,.020,pan(x))
 # mancate: respiro che sale, scatto a vuoto delle lame, colpo basso; ogni volta un po' piu su
@@ -74,9 +73,7 @@ def thump(f):
     t=t_(.5);return (np.sin(2*np.pi*np.cumsum(f*(1+.9*np.exp(-t/.025)))/SR)*np.exp(-t/.11)*np.minimum(1,t/.002)).astype('f4')
 def ting(f):
     t=t_(1.1);return (sum(a_*np.sin(2*np.pi*f*m_*t)*np.exp(-t/d_) for m_,a_,d_ in ((1,.5,.34),(2.41,.3,.2),(3.9,.18,.12),(5.8,.1,.06)))*np.minimum(1,t/.0015)).astype('f4')
-for i,(T,_,x,r,g) in enumerate(NM):
-    mach.add(T-.30,swell(.30,500,2600),.20,pan(x));mach.add(T-.074,sn[i%3],.36,pan(x));fx.add(T,thump(62+5*i),.34,pan(x)*.4);mach.add(T+.004,ting(1180*2**(pent[i%5]/12)),.075,pan(x));mach.add(T+.12,op,.03,pan(x))
-fx.add(TC-.42,swell(.42,350,2400),.34);cuts.add(TC-.012,slice_(),.34);fx.add(TC,thump(74),.55)
+cuts.add(TC-.012,slice_(),.30);fx.add(TC,thump(74),.34)
 tt=np.arange(N+TAIL)/SR;T2=float(M[np.argmax(M[:,9]==2),0]);T1=float(M[np.argmax(M[:,9]==1),0])
 hum=lp(rng.normal(size=len(tt)),180)*np.clip((tt-.2)/2,0,1)*np.clip((T2-.12-tt)/.08,0,1);mach.b+=(hum*.05)[:,None].astype('f4')
 # crepe
@@ -113,13 +110,15 @@ o=mix[:N].copy();k=int(1.2*SR);o[:k]+=mix[N:N+k]*np.linspace(1,0,k)[:,None]**1.5
 def env(x,w):
     c=np.cumsum(np.r_[0,x]);w=int(w*SR);i=np.arange(len(x));return (c[np.minimum(i+w//2,len(x))]-c[np.maximum(i-w//2,0)])/w
 rm=np.sqrt(env((lp(hp(o.T,150),9000).T**2).mean(1),1.6)+1e-9);tn=np.arange(N)/SR
-tgt=10**(np.interp(tn,[0,TC,TC+3,T1-3,T1,T1+.8],[-19.5,-20,-19.5,-18.5,-18.5,-20])/20);g=np.clip(tgt/rm,.05,3.0)
+tgt=10**(np.interp(tn,[0,TC,TC+3,T1-3,T1,T1+.8],[-19.5,-20,-19.5,-18.5,-18.5,-20])/20);g=np.clip(tgt/rm,.05,3.0);g=np.minimum(g,np.interp(tn,[0,TC,TC+2],[1.6,1.6,3.0]))
 g0=np.where(tn<T1,g,0);gb=g[int(T1*SR)-1];g=np.where(tn<T1,g0,gb+(.8-gb)*np.clip((tn-T1)/1.0,0,1))
 g=np.where(tn>=T2-.05,.95,g)
 g=np.where(tn>D-.02,g,g);o*=g[:,None]
 o*=1.0
 a=np.abs(o);o=np.where(a>.6,np.sign(o)*(.6+.32*np.tanh((a-.6)/.32)),o)
-o*=.84
-o[:60]*=np.linspace(0,1,60)[:,None];o[-60:]*=np.linspace(1,0,60)[:,None]
+# limitatore morbido con anticipo: niente picchi secchi che l'AAC fa sbordare
+from scipy.ndimage import minimum_filter1d,uniform_filter1d
+o=lp(o.T,15000).T;pk=np.abs(o).max(1);q=np.minimum(1,.50/np.maximum(pk,1e-6));q=uniform_filter1d(minimum_filter1d(q,480),480);o*=q[:,None]*1.30
+o[:900]*=np.linspace(0,1,900)[:,None]**2;o[-60:]*=np.linspace(1,0,60)[:,None]
 w=wave.open('a.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((o*32767).astype('<i2').tobytes());w.close()
 for i in range(0,int(D),2): print(i,round(20*np.log10(np.sqrt((o[i*SR:(i+2)*SR]**2).mean())),1),end=' | ')
