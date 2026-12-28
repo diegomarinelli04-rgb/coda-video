@@ -119,6 +119,7 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 - **`kit/soft_ciambella/`** (tipo B) — `bash run.sh` (anteprima `ts.jpg`), `bash run.sh uscita.mp4`. Oggetto lucido che cade a 0/25/50/75/100% di morbidezza. Cambia oggetto, forma della base (`pre.py`), materiali (`r8.c`).
 
 - **`kit/anelli/`** (trend 6) — `bash run.sh uscita.mp4` (~3 min di ricerca + ~22 di render, in sottofondo). Pallina d'oro dentro 12 anelli di perline di vetro che girano: quando trova il varco l'anello si scioglie e le perline riempiono la vaschetta di legno. `scena.py` prova 120.000 partite e tiene quella con le fughe più regolari e con l'ultima verso l'alto (così la pallina atterra sopra le perline e si vede). Ogni urto suona la nota dopo di una melodia di pubblico dominio (`audio.py`, `TH`). `g.npz` si copia da `disegno`.
+- **`kit/anelli_conto/`** (trend 6, ricorrenze) — come `anelli`, ma ogni anello rotto cambia il numero al neon acceso sul muro (`neon` in `film.py`: qualunque scritta) e alla fine partono i fuochi (`fuochi`). `bash run.sh uscita.mp4` (~15 min, in sottofondo). Da riusare per conti alla rovescia e feste.
 - **`kit/sabbia/`** (trend 13) — `bash run.sh uscita.mp4` (~11 min). Campo di altezze vero: la sfera scava, la sabbia frana e si mescola, sotto c'è lo strato colorato, alla fine un rastrello cancella tutto e il video ricomincia **senza stacco** (anche l'audio). In `film.py`: percorso (`r`, `x`, `y`), colori (`PAL`), sabbia nera o chiara (`DARK`), tempi, luce (`sun`: a disegno finito fa il giro e le ombre si muovono). Anteprima: `python3 still.py t.jpg 0.4 11 22 25`.
 
 ## In magazzino (già pronti, da usare per riempire i buchi)
@@ -128,15 +129,16 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 | Data uscita | Canali | Tipo o n. trend | Video | Note |
 |---|---|---|---|---|
 | 27/12 18:19 | IG, TT, YT | 4 | Biglie nella ciotola di legno | "Watch until the last marble drops" |
-| 28/12 01:00 | IG, TT | 2 | Gara 02: legno chiaro su muro salvia, scalini e bivio (vince VERDE) | pista 22, asset `6b31513a31be2c2330812756`; non ancora su YouTube |
+| 28/12 01:00 (YT 05/01 22:24) | IG, TT, YT | 2 | Gara 02: legno chiaro su muro salvia, scalini e bivio (vince VERDE) | P4; pista 22, asset `6b31513a31be2c2330812756` |
 | 28/12 20:00 (YT 22:00) | IG, TT, YT | 1 | Tre forbici che mancano la pallina 4 volte, poi 2.000 palline | P1, F1; asset `6b324e32923432d2f63bcfb4` (rifatto il 28/12, seme 617) |
 | 29/12 01:00 (YT 29/12 22:03) | IG, TT, YT | 3 | Ciambella oro rosa su marmo nero, montaggio veloce (11,6 s) | F8; asset `6b324eeb2c1cb6480d44c3de` |
-| 29/12 20:00 (YT 31/12 22:09) | IG, TT, YT | 5 | Biglia che suona l'Inno alla gioia su 30 barre che diventano arcobaleno | asset `6b315592c2cd4dec1cd78cd4` |
-| 30/12 01:00 | IG, TT | 3 | Palla d'oro su marmo verde **al contrario**, da 100% liquida a 0% solida | P2, F7; asset `6b324eec2c1cb6480d44c3e1`; pronto per YouTube: "Liquid gold turning solid ✨" |
-| 30/12 20:00 | IG, TT | 10 | "Guess the picture": 530 biglie formano un cuore arcobaleno | asset `6b31596b31d7481c3e9765cb`; pronto per YouTube: "Guess the picture before it's done 👀" |
+| 29/12 20:00 (YT 01/01 22:12) | IG, TT, YT | 5 | Biglia che suona l'Inno alla gioia su 30 barre che diventano arcobaleno | asset `6b315592c2cd4dec1cd78cd4` |
+| 30/12 01:00 (YT 04/01 22:21) | IG, TT, YT | 3 | Palla d'oro su marmo verde **al contrario**, da 100% liquida a 0% solida | P2, F7; asset `6b324eec2c1cb6480d44c3e1` |
+| 30/12 20:00 (YT 02/01 22:15) | IG, TT, YT | 10 | "Guess the picture": 530 biglie formano un cuore arcobaleno | P5; asset `6b31596b31d7481c3e9765cb` |
 | 31/12 01:00 (YT 30/12 22:06) | IG, TT, YT | 2 | Gara 01: noce e bambù, pioli, 3 tunnel (vince BLU) | pista `mano` |
-| 31/12 20:00 | IG, TT | 6 | Pallina d'oro che scappa da 12 anelli di perline di vetro (motore nuovo `anelli`) | asset `6b321000238beac1b2275863`; pronto per YouTube: "Can it escape 12 rings of glass? 🔮" |
-| 01/01 01:00 | IG, TT | 13 | Sfera d'acciaio che scopre un arcobaleno sotto la sabbia nera (motore nuovo `sabbia`, loop perfetto) | asset `6b321002615848b06c5e3c81`; pronto per YouTube: "What's hiding under the sand? 🌈" |
+| 31/12 20:00 (YT 31/12 22:09) | IG, TT, YT | 6 | Capodanno: 10 anelli = conto alla rovescia 10→2027, fuochi (motore `anelli_conto`) | P8, F9; asset `6b327f9fad5661ec9cd5c28a` |
+| **pronto**, non prima del 07/01 | da programmare su IG, TT, YT | 6 | Pallina d'oro che scappa da 12 anelli di perline di vetro (`anelli`) | asset `6b321000238beac1b2275863`; testo "Can it escape 12 rings of glass? 🔮" |
+| 01/01 01:00 (YT 03/01 22:18) | IG, TT, YT | 13 | Sfera d'acciaio che scopre un arcobaleno sotto la sabbia nera (motore `sabbia`, loop perfetto) | F5; asset `6b321002615848b06c5e3c81` |
 
 ## Come stanno andando (aggiornato il lunedì)
 - **28/12/2026** — dati ancora pochi (2 video usciti). TikTok: biglie nella ciotola 224 visualizzazioni in 14 ore, visione media 5,4 s; gara 02 (01:00) 87 in 6 ore e mezza, visione media 3,1 s. Instagram e YouTube: Buffer non ha ancora le metriche. TikTok non è fermo a zero. Per ora la visione media è bassa: il primo secondo conta più di tutto.
