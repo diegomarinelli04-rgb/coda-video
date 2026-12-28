@@ -82,6 +82,7 @@ Quasi ogni giorno costruisci **un motore nuovo** (o una variante vera) e salvalo
 | YouTube Shorts | **22:00** circa | 16:00 | 13:00 | fascia forte degli Shorts negli USA, divano in Italia |
 
 - Tieni questi orari **regolari**. YouTube va spostato di **3 minuti in avanti ogni giorno** (22:00, 22:03, 22:06…) per rispettare le 24 ore scorrevoli; se un giorno salta, riparti da 22:00.
+- **YouTube, scelta delegata a Claude da Diego (28/12: "vedi tu quando… sempre orari top").** Due fasce buone: **18:30** (12:30 a New York, prima di cena in Italia) e **22:00** (16:00 a New York). Regola: dal 29 al 31/12 18:30-18:36, dal 01/01 di nuovo 22:12 e poi +3 minuti. Per le feste usa la fascia delle 18:30: il video deve girare prima dell'evento. Dopo 10-14 giorni confronta le views delle due fasce e tieni quella che rende di più.
 - Il giorno del canale va dalle 20:00 all'01:00 della notte dopo: quei due video devono essere di trend diversi.
 - Quando negli USA cambia l'ora legale (14/3/2027) e in Italia no (fino al 28/3/2027), tieni ferma l'ora di New York.
 - Ogni lunedì confronta le visualizzazioni per orario con `list_posts` (`sent`, `includeMetrics`). Con almeno 10 video usciti per fascia, sposta quella più debole di un'ora e scrivilo qui.
@@ -134,12 +135,12 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 | 28/12 01:00 (YT 05/01 22:24) | IG, TT, YT | 2 | Gara 02: legno chiaro su muro salvia, scalini e bivio (vince VERDE) | P4; pista 22, asset `6b31513a31be2c2330812756` |
 | 28/12 20:00 | IG, TT | 1 | Tre forbici che mancano la pallina 4 volte in modo naturale, poi 2.000 palline | P1, F1; asset `6b32a0106955cd125531b127`, seme 182587 |
 | 28/12 18:25 | YT | 1 | Stessa idea, prima versione con rallentatore (giudicata troppo forzata) | https://www.youtube.com/shorts/bI3_OUfU47c; non riusare |
-| 29/12 01:00 (YT 29/12 22:03) | IG, TT, YT | 3 | Ciambella oro rosa su marmo nero, montaggio veloce (11,6 s) | F8; asset `6b324eeb2c1cb6480d44c3de` |
+| 29/12 01:00 (YT 29/12 18:30) | IG, TT, YT | 3 | Ciambella oro rosa su marmo nero, montaggio veloce (11,6 s) | F8; asset `6b324eeb2c1cb6480d44c3de` |
 | 29/12 20:00 (YT 01/01 22:12) | IG, TT, YT | 5 | Biglia che suona l'Inno alla gioia su 30 barre che diventano arcobaleno | asset `6b315592c2cd4dec1cd78cd4` |
 | 30/12 01:00 (YT 04/01 22:21) | IG, TT, YT | 3 | Palla d'oro su marmo verde **al contrario**, da 100% liquida a 0% solida | P2, F7; asset `6b324eec2c1cb6480d44c3e1` |
 | 30/12 20:00 (YT 02/01 22:15) | IG, TT, YT | 10 | "Guess the picture": 530 biglie formano un cuore arcobaleno | P5; asset `6b31596b31d7481c3e9765cb` |
-| 31/12 01:00 (YT 30/12 22:06) | IG, TT, YT | 2 | Gara 01: noce e bambù, pioli, 3 tunnel (vince BLU) | pista `mano` |
-| 31/12 20:00 (YT 31/12 22:09) | IG, TT, YT | 6 | Capodanno: 10 anelli = conto alla rovescia 10→2027, fuochi (motore `anelli_conto`) | P8, F9; asset `6b327f9fad5661ec9cd5c28a` |
+| 31/12 01:00 (YT 30/12 18:33) | IG, TT, YT | 2 | Gara 01: noce e bambù, pioli, 3 tunnel (vince BLU) | pista `mano` |
+| 31/12 20:00 (YT 31/12 18:36) | IG, TT, YT | 6 | Capodanno: 10 anelli = conto alla rovescia 10→2027, fuochi (motore `anelli_conto`) | P8, F9; asset `6b327f9fad5661ec9cd5c28a` |
 | **pronto**, non prima del 07/01 | da programmare su IG, TT, YT | 6 | Pallina d'oro che scappa da 12 anelli di perline di vetro (`anelli`) | asset `6b321000238beac1b2275863`; testo "Can it escape 12 rings of glass? 🔮" |
 | 01/01 01:00 (YT 03/01 22:18) | IG, TT, YT | 13 | Sfera d'acciaio che scopre un arcobaleno sotto la sabbia nera (motore `sabbia`, loop perfetto) | F5; asset `6b321002615848b06c5e3c81` |
 
