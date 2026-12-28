@@ -31,15 +31,19 @@ Regole pratiche:
 | 3 | 0-100% soft | calmo | `soft_ciambella` | cubo di vetro, stella, anello, cuore; basi diverse |
 | 4 | Biglie in un luogo naturale | calmo | `ciotola` | ruscello con sassi, sabbia, pietra, candela |
 | 5 | Pallina musicale: ogni rimbalzo suona la nota giusta | energico | `musica` | melodie di pubblico dominio (Per Elisa, Canone, Alla turca, Carillon), barre di vetro o ghiaccio, lastre che si rompono, due biglie in duetto |
-| 6 | Fuga dai cerchi: una pallina rompe un anello alla volta | energico | da costruire (da `cerchio_*`) | anelli che girano con un varco, anelli di vetro, conto alla rovescia |
+| 6 | Fuga dai cerchi: una pallina rompe un anello alla volta | energico | `anelli` | fatto con 12 anelli di perline di vetro; variare: anelli esagonali o a spirale, ghiaccio, metallo, due palline in fuga, stanza buia con perline accese |
 | 7 | Sabbia cinetica tagliata a fette | calmo | da costruire (da `soft_ciambella`, mpm) | strati arcobaleno, lama, filo, stampo che si stacca |
 | 8 | Fusione: palline uguali si uniscono e crescono | energico | da costruire (da `cerchio_*`) | gocce di mercurio, pianeti di vetro, bolle |
 | 9 | Pressa o rulli contro oggetti morbidi | energico | da costruire (mpm) | cubo di gelatina, sfera di gomma, rulli lenti |
 | 10 | Riempimento perfetto: tante palline formano un disegno ("Guess the picture") | calmo | `disegno` | gatto, luna, tramonto, onda, fiore, farfalla; mai loghi o personaggi |
 | 11 | Pioggia e acqua: foglie che si piegano e si svuotano | calmo | da costruire (da `gara`/`ciotola`) | bambù a bilanciere, ciotole a cascata |
 | 12 | Domino ed effetto a catena | energico | da costruire (da `gara`) | tessere di legno, spirale, finale a sorpresa |
-| 13 | Scia di colore: una pallina dipinge lo spazio | calmo | da costruire (da `cerchio_*`) | arcobaleno, inchiostro, pendoli che disegnano |
+| 13 | Scia di colore: una pallina dipinge lo spazio | calmo | `sabbia` | fatto con sfera d'acciaio su sabbia nera e arcobaleno sotto; variare: altro disegno (stella, onde, labirinto, farfalla), sabbia chiara (`DARK=0`), due sfere, pendolo che versa sabbia |
 | 14 | "Regge o no?": pesi sempre maggiori su un ponte o una rete | energico | da costruire (mpm) | rete elastica, vetro, ponte di legno |
+| 15 | Ferrofluido magnetico: liquido nero che fa le punte e balla (nuovo, 28/12) | energico | da costruire | punte che seguono il ritmo, calamita che gira, gocce che si uniscono; molto cercato e poca concorrenza |
+| 16 | Tornio: argilla o legno che prendono forma, sapone tagliato (nuovo, 28/12) | calmo | da costruire (da `sabbia`, campo di altezze) | vaso che cresce, trucioli di sapone colorato, strati che si scoprono |
+
+**Ricerca del 28/12/2026 (lunedì):** la "fuga dagli anelli" (ball escape / "can it escape N rings") è ancora il filone di simulazioni più presente su TikTok e Shorts, spesso con una nota di melodia per ogni rimbalzo; la sabbia cinetica resta fortissima sugli Shorts; ferrofluido e sabbia nel vetro hanno richiesta alta e poca concorrenza. Prossimi motori consigliati: 7 (sabbia tagliata), 15 (ferrofluido), 11 (acqua), 12 (domino).
 
 Quasi ogni giorno costruisci **un motore nuovo** (o una variante vera) e salvalo in `kit/` con il suo `run.sh`: così la varietà cresce. Se un motore nuovo non viene bene in tempo, usa un trend già pronto e riprova il giorno dopo: meglio un trend collaudato che un video brutto.
 
@@ -93,6 +97,9 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 - **`kit/ciotola/`** (tipo B) — `bash run.sh` cerca i semi buoni, `bash run.sh SEME uscita.mp4`. Biglie di vetro in una ciotola di legno, luce tra le foglie. Varianti: pietra, sabbia, acqua, candela di sera, pioggia su foglie.
 - **`kit/soft_ciambella/`** (tipo B) — `bash run.sh` (anteprima `ts.jpg`), `bash run.sh uscita.mp4`. Oggetto lucido che cade a 0/25/50/75/100% di morbidezza. Cambia oggetto, forma della base (`pre.py`), materiali (`r8.c`).
 
+- **`kit/anelli/`** (trend 6) — `bash run.sh uscita.mp4` (~3 min di ricerca + ~22 di render, in sottofondo). Pallina d'oro dentro 12 anelli di perline di vetro che girano: quando trova il varco l'anello si scioglie e le perline riempiono la vaschetta di legno. `scena.py` prova 120.000 partite e tiene quella con le fughe più regolari e con l'ultima verso l'alto (così la pallina atterra sopra le perline e si vede). Ogni urto suona la nota dopo di una melodia di pubblico dominio (`audio.py`, `TH`). `g.npz` si copia da `disegno`.
+- **`kit/sabbia/`** (trend 13) — `bash run.sh uscita.mp4` (~11 min). Campo di altezze vero: la sfera scava, la sabbia frana e si mescola, sotto c'è lo strato colorato, alla fine un rastrello cancella tutto e il video ricomincia **senza stacco** (anche l'audio). In `film.py`: percorso (`r`, `x`, `y`), colori (`PAL`), sabbia nera o chiara (`DARK`), tempi, luce (`sun`: a disegno finito fa il giro e le ombre si muovono). Anteprima: `python3 still.py t.jpg 0.4 11 22 25`.
+
 ## In magazzino (già pronti, da usare per riempire i buchi)
 (vedi registro, righe "pronto")
 
@@ -107,3 +114,8 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 | 30/12 01:00 | IG, TT | 3 | Palla d'oro su griglia di marmo verde | asset `6b314b6631d7481c3e974cd4`; pronto per YouTube: "Solid gold… until it isn't ✨" |
 | 30/12 20:00 | IG, TT | 10 | "Guess the picture": 530 biglie formano un cuore arcobaleno | asset `6b31596b31d7481c3e9765cb`; pronto per YouTube: "Guess the picture before it's done 👀" |
 | 31/12 01:00 (YT 30/12 22:06) | IG, TT, YT | 2 | Gara 01: noce e bambù, pioli, 3 tunnel (vince BLU) | pista `mano` |
+| 31/12 20:00 | IG, TT | 6 | Pallina d'oro che scappa da 12 anelli di perline di vetro (motore nuovo `anelli`) | asset `6b321000238beac1b2275863`; pronto per YouTube: "Can it escape 12 rings of glass? 🔮" |
+| 01/01 01:00 | IG, TT | 13 | Sfera d'acciaio che scopre un arcobaleno sotto la sabbia nera (motore nuovo `sabbia`, loop perfetto) | asset `6b321002615848b06c5e3c81`; pronto per YouTube: "What's hiding under the sand? 🌈" |
+
+## Come stanno andando (aggiornato il lunedì)
+- **28/12/2026** — dati ancora pochi (2 video usciti). TikTok: biglie nella ciotola 224 visualizzazioni in 14 ore, visione media 5,4 s; gara 02 (01:00) 87 in 6 ore e mezza, visione media 3,1 s. Instagram e YouTube: Buffer non ha ancora le metriche. TikTok non è fermo a zero. Per ora la visione media è bassa: il primo secondo conta più di tutto.
