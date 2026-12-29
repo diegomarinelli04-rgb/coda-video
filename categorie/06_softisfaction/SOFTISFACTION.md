@@ -2,10 +2,31 @@
 
 Il 27/12/2026 Diego ha affidato a Claude i tre profili **Softisfaction**: "da ora in poi gestisci tu tutti e tre i social". Claude crea i video e li pubblica da solo, senza chiedere conferma ogni volta.
 
+## NUOVA LINEA (Diego, 29/12/2026 sera: vale sopra TUTTO il resto di questo file)
+"I video con le palline che cadono sul muro non funzionano: deve fare solamente quelli rilassanti con le varie densità, soft e così via, e quelli dove c'è il cerchio e taglia con le forbici, con i pistoni, con le altre cose e si dividono le palline."
+
+**Si fanno solo due famiglie:**
+- **R - Rilassanti a densità diverse** (motori `soft_ciambella`, mpm): lo stesso oggetto da 0 a 100% di morbidezza, duro, gomma, gelatina, crema, liquido; miele, slime, cera, sabbia cinetica tagliata, pressa o rulli lenti su materiali morbidi. Cambiano ogni volta oggetto, base, materiale, colori e gesto.
+- **C - Il cerchio che divide** (motori `cerchio_mancate`, `cerchio_forbici`): una pallina in un cerchio e un attrezzo che la divide in due, poi quattro, fino a riempire tutto. Ogni volta un attrezzo diverso: forbici, pistoni, ghigliottina, elica, seghe sul bordo, spilli, martello, pinze, lama a molla. I vecchi "Pistoni e seghe" restano scartati per la resa piatta: i pistoni ora si rifanno, ma con la qualità delle tre forbici.
+
+**Stop, non farne altri:** gare di biglie (`gara`), biglia musicale sulle barre (`musica`), pioggia di biglie che forma un disegno (`disegno`), e ogni video con palline che cadono lungo un muro o una pista. Fermi anche `ciotola`, `incastri` e domino, finché Diego non dice altro.
+
+**I numeri che lo confermano (29/12):** tre forbici 5.561 visualizzazioni su TikTok e 1.446 su Instagram; ciambella soft 1.656 su Instagram; gara di biglie 229 e 129.
+
+**Ritmo:** ogni giorno un video R e uno C (C alle 20:00, R all'01:00). La regola dei 6 giorni ora vale per il singolo attrezzo o oggetto, non per la famiglia: le forbici non tornano prima di 6 giorni, ma il giorno dopo si può fare la ghigliottina. Partenze e finali sempre diversi, ritmo lento e soggetto grande come scritto sotto.
+
+**Post già programmati:**
+1. Da sostituire per primo: "Guess the picture" 30/12 20:00 su IG e TT, con un video C (pistoni o ghigliottina).
+2. Poi la gara 01 del 03/01 20:00 su IG e TT.
+3. Restano: galassia 30/12, incastri 31/12 (più lento), Capodanno 31/12, sabbia 01/01, palla d'oro 05/01 (più lenta).
+4. Si sostituisce con `edit_post` solo quando il video nuovo è pronto e controllato; se non è pronto in tempo, resta quello vecchio.
+
+**YouTube (29/12):** Buffer gratuito ha sospeso gli Short automatici (status.buffer.com). Non creare Short su Buffer. Finché Diego non collega il nuovo servizio, mandagli ogni giorno il file con titolo e descrizione. Su YouTube vanno solo video R e C: non usare più Ode to Joy, Guess the picture e le gare.
+
 ## Regole di Diego
 - **Instagram e TikTok: 2 video al giorno. YouTube: 1 al giorno.**
 - **Alternare sempre i tipi**, su ogni canale (mai due video dello stesso tipo di fila sullo stesso canale) e **ogni giorno video diversi**: mai lo stesso meccanismo con solo un colore cambiato.
-- Tipi che gli piacciono: (A) **cerchio che esplode** (forbici, laser: "erano carini"), (B) **i più rilassanti possibili** (biglie, morbidi), (C) **gara di 3 biglie** rossa, blu e verde: "scegli quella che vince", rilassante, con discese e tunnel, percorso diverso ogni volta.
+- Tipi che gli piacciono (aggiornato il 29/12): **cerchio che divide** e **rilassanti a densità diverse**. Le gare di biglie non si fanno più.
 - **Non troppo statici**: qualcosa di nuovo deve succedere ogni 2-3 secondi.
 - Realistici, naturali, alta qualità. Bocciati: l'hamburger ("già fatto da altri"), la cascata di lame ("poco realistico, troppo schematico"). Il laser da solo gli era sembrato "poco soddisfacente", poi l'ha rivalutato: serve contatto, peso, crescendo, esplosione.
 - **Niente musica e niente voce**: solo suoni che nascono dagli oggetti (legno, vetro, tagli, note intonate). Scritte corte **in inglese**.
@@ -13,7 +34,7 @@ Il 27/12/2026 Diego ha affidato a Claude i tre profili **Softisfaction**: "da or
 - Solo codice: mai generatori a pagamento (ElevenLabs, vidIQ, Higgsfield, Kling).
 - Niente promesse false nei testi (se dici "2,000" devono essere 2.000).
 
-## Rotazione dei trend (richiesta di Diego del 27/12/2026, vale sopra tutto)
+## Rotazione dei trend (27/12/2026; dal 29/12 si pesca SOLO dalle famiglie R e C della nuova linea)
 "Ogni giorno 2 video e **ogni video un trend diverso**. Su YouTube un giorno un trend, un giorno un altro. Canale **molto dinamico**: deve attirare chi cerca questi video all'infinito."
 
 Regole pratiche:
@@ -59,23 +80,23 @@ Sulla ciambella nel marmo: "li deve fare un po' più lentamente, perché sembra 
 | # | Trend | Energia | Motore | Idee per variare |
 |---|---|---|---|---|
 | 1 | Taglia e raddoppia, poi esplode | energico | `cerchio_forbici` (`cerchio_laser` solo come base di codice) | ghigliottina, elica, seghe sul bordo, spilli e bolle, frutta |
-| 2 | Gara di 3 biglie "pick your marble" | energico | `gara` | piste sempre nuove, spirali, altalene, acqua, notte con lanterne |
+| 2 | **[FERMO]** Gara di 3 biglie "pick your marble" | energico | `gara` | piste sempre nuove, spirali, altalene, acqua, notte con lanterne |
 | 3 | 0-100% soft | calmo | `soft_ciambella` | cubo di vetro, stella, anello, cuore; basi diverse |
-| 4 | Biglie in un luogo naturale | calmo | `ciotola` | ruscello con sassi, sabbia, pietra, candela |
-| 5 | Pallina musicale: ogni rimbalzo suona la nota giusta | energico | `musica` | melodie di pubblico dominio (Per Elisa, Canone, Alla turca, Carillon), barre di vetro o ghiaccio, lastre che si rompono, due biglie in duetto |
+| 4 | **[FERMO]** Biglie in un luogo naturale | calmo | `ciotola` | ruscello con sassi, sabbia, pietra, candela |
+| 5 | **[FERMO]** Pallina musicale: ogni rimbalzo suona la nota giusta | energico | `musica` | melodie di pubblico dominio (Per Elisa, Canone, Alla turca, Carillon), barre di vetro o ghiaccio, lastre che si rompono, due biglie in duetto |
 | 6 | Fuga dai cerchi: una pallina rompe un anello alla volta | energico | `anelli` | fatto con 12 anelli di perline di vetro; variare: anelli esagonali o a spirale, ghiaccio, metallo, due palline in fuga, stanza buia con perline accese |
 | 7 | Sabbia cinetica tagliata a fette | calmo | da costruire (da `soft_ciambella`, mpm) | strati arcobaleno, lama, filo, stampo che si stacca |
 | 8 | Fusione: palline uguali si uniscono e crescono | energico | da costruire (da `cerchio_*`) | gocce di mercurio, pianeti di vetro, bolle |
 | 9 | Pressa o rulli contro oggetti morbidi | energico | da costruire (mpm) | cubo di gelatina, sfera di gomma, rulli lenti |
-| 10 | Riempimento perfetto: tante palline formano un disegno ("Guess the picture") | calmo | `disegno` | gatto, luna, tramonto, onda, fiore, farfalla; mai loghi o personaggi |
+| 10 | **[FERMO]** Riempimento perfetto: tante palline formano un disegno ("Guess the picture") | calmo | `disegno` | gatto, luna, tramonto, onda, fiore, farfalla; mai loghi o personaggi |
 | 11 | Pioggia e acqua: foglie che si piegano e si svuotano | calmo | da costruire (da `gara`/`ciotola`) | bambù a bilanciere, ciotole a cascata |
-| 12 | Domino ed effetto a catena | energico | da costruire (da `gara`) | tessere di legno, spirale, finale a sorpresa |
+| 12 | **[FERMO]** Domino ed effetto a catena | energico | da costruire (da `gara`) | tessere di legno, spirale, finale a sorpresa |
 | 13 | Scia di colore: una pallina dipinge lo spazio | calmo | `sabbia` | fatto con sfera d'acciaio su sabbia nera e arcobaleno sotto; variare: altro disegno (stella, onde, labirinto, farfalla), sabbia chiara (`DARK=0`), due sfere, pendolo che versa sabbia |
 | 14 | "Regge o no?": pesi sempre maggiori su un ponte o una rete | energico | da costruire (mpm) | rete elastica, vetro, ponte di legno |
 | 15 | Ferrofluido magnetico: liquido nero che fa le punte e balla (nuovo, 28/12) | energico | da costruire | punte che seguono il ritmo, calamita che gira, gocce che si uniscono; molto cercato e poca concorrenza |
 | 16 | Tornio: argilla o legno che prendono forma, sapone tagliato (nuovo, 28/12) | calmo | da costruire (da `sabbia`, campo di altezze) | vaso che cresce, trucioli di sapone colorato, strati che si scoprono |
 | 17 | Galassia di lustrini: gocce di glitter che girano in un liquido scuro (nuovo, 29/12) | calmo | `galassia` | altri colori e ciotole (vetro, conchiglia), latte e caffe, inchiostro e marmo, neve in una sfera, vortice al contrario |
-| 18 | Incastri al primo colpo: ogni pezzo entra subito con uno scatto (nuovo, 29/12; segnato fortissimo in `/areas/trend-video.md`) | energico | `incastri` | legno, vetro, ghiaccio; chiavi e serrature, bulloni, mosaico, lettere, scatola a strati |
+| 18 | **[FERMO]** Incastri al primo colpo: ogni pezzo entra subito con uno scatto (nuovo, 29/12; segnato fortissimo in `/areas/trend-video.md`) | energico | `incastri` | legno, vetro, ghiaccio; chiavi e serrature, bulloni, mosaico, lettere, scatola a strati |
 
 **Ricerca del 28/12/2026 (lunedì):** la "fuga dagli anelli" (ball escape / "can it escape N rings") è ancora il filone di simulazioni più presente su TikTok e Shorts, spesso con una nota di melodia per ogni rimbalzo; la sabbia cinetica resta fortissima sugli Shorts; ferrofluido e sabbia nel vetro hanno richiesta alta e poca concorrenza. Prossimi motori consigliati: 7 (sabbia tagliata), 15 (ferrofluido), 11 (acqua), 12 (domino).
 
