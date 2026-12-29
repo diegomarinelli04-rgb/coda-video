@@ -152,7 +152,7 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 | 28/12 01:00 (YT 05/01 22:24) | IG, TT, YT | 2 | Gara 02: legno chiaro su muro salvia, scalini e bivio (vince VERDE) | P4; pista 22, asset `6b31513a31be2c2330812756` |
 | 28/12 20:00 | IG, TT | 1 | Tre forbici che mancano la pallina 4 volte in modo naturale, poi 2.000 palline | P1, F1; asset `6b32a0106955cd125531b127`, seme 182587 |
 | 28/12 18:25 | YT | 1 | Stessa idea, prima versione con rallentatore (giudicata troppo forzata) | https://www.youtube.com/shorts/bI3_OUfU47c; non riusare |
-| 29/12 01:00 (YT 29/12 18:30) | IG, TT, YT | 3 | Ciambella oro rosa su marmo nero, montaggio veloce (11,6 s) | F8; asset `6b324eeb2c1cb6480d44c3de` |
+| 29/12 01:00 (YT 29/12 18:30) | IG, TT, YT | 3 | Ciambella oro rosa su marmo nero, montaggio veloce (11,6 s) | F8; asset `6b324eeb2c1cb6480d44c3de`; su YouTube versione lenta da 22,9 s, asset `6b3372e6ad5661ec9cd7769f` (confronta i risultati) |
 | 29/12 20:00 (YT 01/01 22:12) | IG, TT, YT | 5 | Biglia che suona l'Inno alla gioia su 30 barre che diventano arcobaleno | asset `6b315592c2cd4dec1cd78cd4` |
 | 05/01 01:00 (YT 04/01 22:21) | IG, TT, YT | 3 | Palla d'oro su marmo verde **al contrario**, da 100% liquida a 0% solida | P2, F7; asset `6b324eec2c1cb6480d44c3e1`; spostato dal 30/12 su nota del Boss (troppo vicino al soft del 29/12) |
 | 30/12 20:00 (YT 02/01 22:15) | IG, TT, YT | 10 | "Guess the picture": 530 biglie formano un cuore arcobaleno | P5; asset `6b31596b31d7481c3e9765cb` |
