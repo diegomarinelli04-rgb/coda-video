@@ -63,6 +63,8 @@ Regole pratiche:
 | 14 | "Regge o no?": pesi sempre maggiori su un ponte o una rete | energico | da costruire (mpm) | rete elastica, vetro, ponte di legno |
 | 15 | Ferrofluido magnetico: liquido nero che fa le punte e balla (nuovo, 28/12) | energico | da costruire | punte che seguono il ritmo, calamita che gira, gocce che si uniscono; molto cercato e poca concorrenza |
 | 16 | Tornio: argilla o legno che prendono forma, sapone tagliato (nuovo, 28/12) | calmo | da costruire (da `sabbia`, campo di altezze) | vaso che cresce, trucioli di sapone colorato, strati che si scoprono |
+| 17 | Galassia di lustrini: gocce di glitter che girano in un liquido scuro (nuovo, 29/12) | calmo | `galassia` | altri colori e ciotole (vetro, conchiglia), latte e caffe, inchiostro e marmo, neve in una sfera, vortice al contrario |
+| 18 | Incastri al primo colpo: ogni pezzo entra subito con uno scatto (nuovo, 29/12; segnato fortissimo in `/areas/trend-video.md`) | energico | `incastri` | legno, vetro, ghiaccio; chiavi e serrature, bulloni, mosaico, lettere, scatola a strati |
 
 **Ricerca del 28/12/2026 (lunedì):** la "fuga dagli anelli" (ball escape / "can it escape N rings") è ancora il filone di simulazioni più presente su TikTok e Shorts, spesso con una nota di melodia per ogni rimbalzo; la sabbia cinetica resta fortissima sugli Shorts; ferrofluido e sabbia nel vetro hanno richiesta alta e poca concorrenza. Prossimi motori consigliati: 7 (sabbia tagliata), 15 (ferrofluido), 11 (acqua), 12 (domino).
 
@@ -125,6 +127,10 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 - **`kit/anelli_conto/`** (trend 6, ricorrenze) — come `anelli`, ma ogni anello rotto cambia il numero al neon acceso sul muro (`neon` in `film.py`: qualunque scritta) e alla fine partono i fuochi (`fuochi`). `bash run.sh uscita.mp4` (~15 min, in sottofondo). Da riusare per conti alla rovescia e feste.
 - **`kit/sabbia/`** (trend 13) — `bash run.sh uscita.mp4` (~11 min). Campo di altezze vero: la sfera scava, la sabbia frana e si mescola, sotto c'è lo strato colorato, alla fine un rastrello cancella tutto e il video ricomincia **senza stacco** (anche l'audio). In `film.py`: percorso (`r`, `x`, `y`), colori (`PAL`), sabbia nera o chiara (`DARK`), tempi, luce (`sun`: a disegno finito fa il giro e le ombre si muovono). Anteprima: `python3 still.py t.jpg 0.4 11 22 25`.
 
+- **`kit/galassia/`** (trend 17) — `bash run.sh uscita.mp4` (~13 min). Fluido vero (vorticita su griglia) con 3 milioni di granelli di mica e lustrini esagonali. Gocce, tempi, posizioni e colori in `DR` e `PAL` (`film.py`). La camera entra in un lustrino e dentro c'e di nuovo la ciotola: il film e' un anello e `ruota.py` sceglie da che fotogramma farlo partire (parti sempre dalla galassia gia formata: e' il gancio). Anteprima: `python3 still.py t.jpg 0 3 8 12`.
+- **`kit/incastri/`** (trend 18) — `bash run.sh uscita.mp4` (~35-55 min, in sottofondo). Quindici sagome di metallo in una pietra coi fori: `shape` (disegno delle sagome), `COL`, `ANG`, `SQ` (chi arriva, quando, come: `drop`, `spin`, `slide`, `flip`, `sink`). Alla fine il piatto sotto si sfila, tutto cade e il video si riattacca. Anteprima: `python3 still.py t.jpg 0 2.1 5.4 10.4 12.5`.
+- **Gara, partenza (29/12):** il cancelletto si apriva dopo 3,2 s fermi, proprio quando la gente andava via (visione media 3,1 s). Ora si apre a 0,35 s (`gate` nel json). Con `k` scegli una gara in cui chi vince resta davanti anche dopo l'arrivo. La gara 02 (YT 05/01) ha ancora la partenza lenta: rifarla prima, se c'e tempo.
+
 ## In magazzino (già pronti, da usare per riempire i buchi)
 (vedi registro, righe "pronto")
 
@@ -137,12 +143,17 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 | 28/12 18:25 | YT | 1 | Stessa idea, prima versione con rallentatore (giudicata troppo forzata) | https://www.youtube.com/shorts/bI3_OUfU47c; non riusare |
 | 29/12 01:00 (YT 29/12 18:30) | IG, TT, YT | 3 | Ciambella oro rosa su marmo nero, montaggio veloce (11,6 s) | F8; asset `6b324eeb2c1cb6480d44c3de` |
 | 29/12 20:00 (YT 01/01 22:12) | IG, TT, YT | 5 | Biglia che suona l'Inno alla gioia su 30 barre che diventano arcobaleno | asset `6b315592c2cd4dec1cd78cd4` |
-| 30/12 01:00 (YT 04/01 22:21) | IG, TT, YT | 3 | Palla d'oro su marmo verde **al contrario**, da 100% liquida a 0% solida | P2, F7; asset `6b324eec2c1cb6480d44c3e1` |
+| 05/01 01:00 (YT 04/01 22:21) | IG, TT, YT | 3 | Palla d'oro su marmo verde **al contrario**, da 100% liquida a 0% solida | P2, F7; asset `6b324eec2c1cb6480d44c3e1`; spostato dal 30/12 su nota del Boss (troppo vicino al soft del 29/12) |
 | 30/12 20:00 (YT 02/01 22:15) | IG, TT, YT | 10 | "Guess the picture": 530 biglie formano un cuore arcobaleno | P5; asset `6b31596b31d7481c3e9765cb` |
-| 31/12 01:00 (YT 30/12 18:33) | IG, TT, YT | 2 | Gara 01: noce e bambù, pioli, 3 tunnel (vince BLU) | pista `mano` |
+| 03/01 20:00 (YT 30/12 18:33) | IG, TT, YT | 2 | Gara 01: noce e bambù, pioli, 3 tunnel (vince BLU), rifatta con partenza immediata, 17 s | P4; pista `mano`, seme 115 (`gate` 0.35, `k` 27); asset `6b336280720ff4eb2bf15c82`; spostata dal 31/12 su nota del Boss |
+| 30/12 01:00 (YT da programmare, 06/01 22:27) | IG, TT, poi YT | 17 | Gocce di lustrini che diventano una galassia, la camera entra in un lustrino (motore `galassia`, loop perfetto, 13,5 s) | P2, F4; asset `6b335c9f366ceb3c11b4259d`; titolo YT "Look closer… every drop is a galaxy 🌌" |
+| 31/12 01:00 (YT da programmare, 07/01 22:30) | IG, TT, poi YT | 18 | 15 forme di metallo che entrano al primo colpo, poi cade tutto (motore `incastri`, loop, 13,9 s) | P3, F3; asset `6b33627e6955cd125532ff36`; titolo YT "15 shapes. Everything fits, first try 🧩" |
 | 31/12 20:00 (YT 31/12 18:36) | IG, TT, YT | 6 | Capodanno: 10 anelli = conto alla rovescia 10→2027, fuochi (motore `anelli_conto`) | P8, F9; asset `6b327f9fad5661ec9cd5c28a` |
 | **pronto**, non prima del 07/01 | da programmare su IG, TT, YT | 6 | Pallina d'oro che scappa da 12 anelli di perline di vetro (`anelli`) | asset `6b321000238beac1b2275863`; testo "Can it escape 12 rings of glass? 🔮" |
 | 01/01 01:00 (YT 03/01 22:18) | IG, TT, YT | 13 | Sfera d'acciaio che scopre un arcobaleno sotto la sabbia nera (motore `sabbia`, loop perfetto) | F5; asset `6b321002615848b06c5e3c81` |
 
+**Da fare alla prossima esecuzione (scritto il 29/12):** liberi su IG e TT 01/01 20:00, 02/01 01:00, 02/01 20:00, 03/01 01:00, 04/01 01:00 e 04/01 20:00. YouTube e' pieno fino al 05/01: il 29/12 Buffer ha rifiutato altri due Short ("maximum number of posts YouTube allows in a day (0)"); riprovare a programmare i due segnati "YT da programmare".
+
 ## Come stanno andando (aggiornato il lunedì)
+- **29/12/2026** — TikTok: **le tre forbici (trend 1) 5.561 visualizzazioni in 12 ore**, visione media 7,8 s: il migliore finora. Ciotola 226 (5,5 s), gara 02 229 (3,1 s), ciambella 224 in 7 ore (5,2 s). Instagram: ciotola 694 (9,9 s), gara 02 128 (4,9 s). YouTube: 5 e 0. Indicazione: crescita continua e fuga funzionano, le partenze ferme no.
 - **28/12/2026** — dati ancora pochi (2 video usciti). TikTok: biglie nella ciotola 224 visualizzazioni in 14 ore, visione media 5,4 s; gara 02 (01:00) 87 in 6 ore e mezza, visione media 3,1 s. Instagram e YouTube: Buffer non ha ancora le metriche. TikTok non è fermo a zero. Per ora la visione media è bassa: il primo secondo conta più di tutto.

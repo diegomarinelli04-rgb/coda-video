@@ -32,5 +32,5 @@ def paint(o,ly,k):
 sm=lambda x:(lambda q:q*q*(3-2*q))(min(1,max(0,x)))
 def frame(i):
     plate(i);m=np.zeros((3,10),'f4');a=A[min(i,len(A)-1)];m[:,:7]=a[:,:7];m[:,7]=R_;m[:,8]=[0,1,2];m[:,9]=2;o=np.empty((H,W,3),'u1');L.render(o.ctypes.data_as(ct.POINTER(ct.c_uint8)),fp(m),3,fp(sway(i)));t=i/60
-    o=paint(o,INTRO,1-sm((t-GATE-.5)/.5));o=paint(o,END,sm((t-FIN-.25)/.35))
+    o=paint(o,INTRO,1-sm((t-GATE-1.7)/.5));o=paint(o,END,sm((t-FIN-.25)/.35))
     s=cv2.resize(o,(W//8,H//8),interpolation=cv2.INTER_AREA);g=cv2.GaussianBlur(cv2.subtract(s,(200,200,200,0)),(0,0),5);return cv2.addWeighted(o,1,cv2.resize(g,(W,H)),.25,0)

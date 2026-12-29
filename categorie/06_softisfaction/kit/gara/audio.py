@@ -32,8 +32,9 @@ for T,ty,i,x,y,v in E:
     elif ty==9:
         for k,m_ in enumerate((60,64,67,72) if v==1 else ((62,69) if v==2 else (57,64))): add('tone',T+.05+k*.07,modes([hz(m_+12),2*hz(m_+12),5.4*hz(m_+12)],[.6,.2,.03],[1,.2,.15],2.2),.17 if v==1 else .08,(k-1.5)*.3)
 G=J['gate']   # tre tocchi prima della partenza
-for k in range(3): add('tone',G-2.4+.8*k,modes([hz(69),2*hz(69),5.4*hz(69)],[.22,.08,.02],[1,.2,.2],.9),.10)
-add('hit',G-.05,modes([520,1300,2700],[.05,.03,.012],[1,.7,.5],.3),.25);add('tone',G,modes([hz(76),2*hz(76),5.4*hz(76)],[.4,.12,.02],[1,.2,.2],1.4),.13)
+for k in range(3):
+  if G-2.4+.8*k>.05: add('tone',G-2.4+.8*k,modes([hz(69),2*hz(69),5.4*hz(69)],[.22,.08,.02],[1,.2,.2],.9),.10)
+add('hit',max(G-.05,0),modes([520,1300,2700],[.05,.03,.012],[1,.7,.5],.3),.25);add('tone',G,modes([hz(76),2*hz(76),5.4*hz(76)],[.4,.12,.02],[1,.2,.2],1.4),.13)
 w=np.stack([noise(300,2400) for _ in(0,1)],1);air=w*(.55+.3*np.sin(2*pi*tt/7+1))[:,None]*.006
 t=t_(1.4);ir=np.stack([flt(rng.normal(size=len(t)),4500,'low') for _ in(0,1)],1)*np.exp(-t/.28)[:,None]*np.minimum(1,t/.006)[:,None];ir/=np.sqrt((ir**2).sum(0))
 from scipy.signal import fftconvolve
