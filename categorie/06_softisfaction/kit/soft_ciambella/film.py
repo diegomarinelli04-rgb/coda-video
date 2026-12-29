@@ -15,12 +15,12 @@ def rigid():
             y=YC
     return np.array(o),ev
 RG,REV=rigid()
-SPD=[(1.,1.),(.5,.8),(.5,.8),(.6,.9),(.35,.9)];LEN=[2.5,3.0,3.3,4.3,4.8]
+OFF=0.;SPD=[(1.,1.),(.40,.62),(.40,.60),(.48,.68),(.24,.45)];LEN=[3.3,4.0,4.4,5.4,5.8]
 def tmap(r,t):
-    tt=.18+t
+    tt=OFF+t
     if tt<=TI: return tt
     a,b=SPD[r];u=tt-TI;k=[1,1.3,1.4,1.6,2.0][r];return TI+(a*u+(b-a)*(u*u/(2*k) if u<k else u-k/2))
-ENT=.30
+ENT=.42
 def mesh(r,t):
     st=tmap(r,t);d=2.4*(1-t/ENT)**3 if t<ENT else 0.
     if r==0:
@@ -30,7 +30,7 @@ def mesh(r,t):
         return torus(y+w*.32,w*np.cos(ph),w*np.sin(ph))
     if st<TI-.02: return torus(Y0+d-(8*(st-.4)**2 if st>.4 else 0))
     A=SRC[r];f=min(st*60,len(A)-1.01);i=int(f);w=f-i;return surf(dec(A[i])*(1-w)+dec(A[i+1])*w)
-TAB=[(r,k/60) for r in range(5) for k in range(int(LEN[r]*60))];N=len(TAB);ST=[sum(int(x*60) for x in LEN[:r]) for r in range(6)];XF=9
+TAB=[(r,k/60) for r in range(5) for k in range(int(LEN[r]*60))];N=len(TAB);ST=[sum(int(x*60) for x in LEN[:r]) for r in range(6)];XF=24
 FN=lambda z:ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf',z)
 def lay(s,z,h):
     im=Image.new('L',(W,h),0);ImageDraw.Draw(im).text((540,h//2),s,font=FN(z),fill=255,anchor='mm');return np.asarray(im).astype('f4')/255

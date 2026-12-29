@@ -36,12 +36,12 @@ for r in range(5):
     b=ST[r]/60;s=r/4
     t=t_(.34);w=flt(rng.normal(size=len(t)),[350,2600],'band')*np.sin(np.pi*t/.34)**2;add(b,w,.07)     # arrivo
     if r==0:
-        for q,v in REV: add(b+q-.18,metal(392,.45+.5*min(1,v/4)),.30*(v/5)**.9);add(b+q-.18+.004,rattle(),.05*(v/5))
+        for q,v in REV: add(b+q-OFF,metal(392,.45+.5*min(1,v/4)),.30*(v/5)**.9);add(b+q-OFF+.004,rattle(),.05*(v/5))
         j=1
         while True:   # tintinnio dell'anello che si assesta
             u=(-26+np.sqrt(676+36*np.pi*j))/18;j+=1
             if u>1.9: break
-            add(b+TI-.18+u,metal(784+30*(j%3),.16,1.2),.11*np.exp(-2.0*u),.35*np.sin(j))
+            add(b+TI-OFF+u,metal(784+30*(j%3),.16,1.2),.11*np.exp(-2.0*u),.35*np.sin(j))
         continue
     ti=b+inv(r,TI);add(ti,thud(s,[1,1.1,1.15,1.1,.9][r]),.46);add(ti,metal(392,.6,.4),.11*(1-s)+.02);add(ti+.004,rattle(),.05*(1-s)+.01)
     A=SRC[r];K=np.arange(len(A));P=np.stack([dec(A[k][::25]) for k in K]);cy=P[...,1].mean(1)

@@ -43,7 +43,18 @@ Regole pratiche:
 
 **Mai forzare la mano** (Diego, 28/12): lo spettatore non deve accorgersi che la scena è stata pilotata. Niente effetti che sottolineano il momento, le cose devono succedere e basta.
 
-**Ritmo umano:** niente gesti a orologeria. Le cose accelerano, esitano, sbagliano, si riposano; un rallentatore solo quando conta; suoni con piccole differenze di volume e altezza; la camera respira appena. Taglia ogni secondo in cui non succede niente: meglio 12-25 s densi che 30 con pause.
+### Ritmo più lento e qualità su TikTok (Diego, 29/12/2026: vale sopra ogni altra indicazione di ritmo e durata)
+Sulla ciambella nel marmo: "li deve fare un po' più lentamente, perché sembra che ogni volta fa un taglio troppo veloce". E: "far aumentare la qualità su TikTok".
+- **Ogni azione si vede intera**: arrivo, contatto, reazione, assestamento, poi almeno mezzo secondo di quiete prima della successiva. Mai tagliare un movimento a metà.
+- **Niente stacchi**: tra una prova e l'altra dissolvenza morbida di 0,35-0,45 s (24 fotogrammi). `rimonta_soft.py` (che toglieva le pause) **non si usa più**.
+- **Tempi minimi**: 0-100% soft 3,3-6 s per ogni prova (22-24 s in tutto, valori già in `kit/soft_ciambella/film.py`); incastri almeno 1,1 s a pezzo, senza accelerare alla fine; tagli e fughe crescono piano, senza correre. Durata normale 16-26 s.
+- Lento non vuol dire fermo: il movimento parte comunque nel primo secondo. Più lenti i gesti, non più lunghe le attese.
+- **Soggetto grande**: l'oggetto principale occupa almeno il 40-45% della larghezza. Nelle gare le biglie sono circa il 5% e sul telefono quasi non si vedono: inquadratura più stretta che segue le biglie, biglie più grandi, pista più corta.
+- **Prova telefono** prima di pubblicare: guarda i fotogrammi a 360 px di larghezza. Se non si capisce subito cosa succede, stringi l'inquadratura o togli elementi.
+- **Export**: x264 `-preset medium -crf 12`, 1080x1920, 60 fps, bt709.
+- Riferimento interno: le tre forbici (5.561 visualizzazioni in 12 ore) hanno un'idea sola, soggetto grande e una domanda che resta aperta fino alla fine.
+
+**Ritmo umano:** niente gesti a orologeria. Le cose accelerano, esitano, sbagliano, si riposano; un rallentatore solo quando conta; suoni con piccole differenze di volume e altezza; la camera respira appena. Taglia ogni secondo in cui non succede niente: meglio 16-26 s pieni che 30 con pause (vedi "Ritmo più lento").
 
 | # | Trend | Energia | Motore | Idee per variare |
 |---|---|---|---|---|
@@ -117,7 +128,7 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 - **`kit/gara/`** (tipo C) — il più comodo per avere varietà. `python3 make.py <numero|mano> uscita.mp4 '<json>'` fa tutto (~5 min): crea la pista dal numero, prova centinaia di gare, sceglie la più combattuta, cuoce luce e ombre, renderizza, fa i suoni. Json: `n` gare da provare, `still:1` solo fotogrammi in `t.jpg` (fallo sempre prima), `gx`,`gy` spostano le ombre delle foglie, `cfg`: `wood` 0 noce / 1 chiaro / 2 rossiccio, `wall` due colori del muro (interi 0xRRGGBB), `sun` direzione della luce, `eye`/`tgt`/`wid` inquadratura. Piste già viste che funzionano: 20, 22, 21, 26, 28, 33 (evita 29). Per piste davvero nuove scrivi una funzione come `course()` in `race.py` con `ramp`, `tunnel`, `pegs`, `box`, `stop`, `gate`; idee: scivolo a spirale, altalena, imbuto a ciotola, mulino, bivio con due tunnel, cascata d'acqua a lato. Non promettere mai un vincitore: è la fisica a decidere.
 - **`kit/cerchio_forbici/`, `kit/cerchio_laser/`** (tipo A) — `bash ../cerchio.sh` elenca i semi con la durata, `bash ../cerchio.sh SEME uscita.mp4` fa il video. `sim.c` = fisica e tagli, `render.c` = disegno, `lib.py` = scritte ed esplosione, `audio.py` = suoni. Per un video nuovo **cambia il meccanismo**: ghigliottina, elica, denti di sega sul bordo, martello, spilli che bucano bolle, bacchetta che gira, cerchio che si stringe, palline che cambiano forma (cubi, gocce, frutta tagliata).
 - **`kit/cerchio_mancate/`** (trend 1, partenza P1, finale F1) — `bash run.sh` elenca le partite buone (seme, mancate, primo taglio, durata), `bash run.sh SEME uscita.mp4` fa il video. Tre forbici con ritmo proprio e irregolare; si cercano 300.000 partite e si sceglie quella in cui la palla sfugge 3-5 volte da sola. Poi 2.000 palline, esplosione e tempo che torna indietro. Vale per ogni altro attrezzo: cercare la partita, mai pilotarla.
-- **`kit/rimonta_soft.py`** — rimonta i video 0-100% già fatti cambiando ordine e tagliando le pause, con dissolvenze pulite e loop.
+- **`kit/rimonta_soft.py`** — **NON USARE PIÙ (29/12: tagli troppo veloci).** Rimontava i video 0-100% già fatti cambiando ordine e tagliando le pause, con dissolvenze pulite e loop.
 - **`kit/musica/`** (trend 5) — `bash run.sh uscita.mp4` (~3 min). Una biglia suona una melodia rimbalzando su barre di ceramica che si colorano. `song.py`: note, tempo, file di barre, traiettoria; lanciato da solo stampa i punti in cui la palla attraversa qualcosa (devono restare sopra -0,02). `film.py`: muro, colori, scritte. Prima del render guarda qualche fotogramma con `film.frame(i)` dopo `python3 bake.py 25`.
 - **`kit/disegno/`** (trend 10) — `bash run.sh uscita.mp4` (~12 min: lancialo in sottofondo). 530 biglie cadono a pioggia e formano un disegno dal basso. La caduta si simula prima, poi ogni biglia prende il colore del punto in cui finirà. In `film.py` cambia la forma (`pol` = contorno) e i colori (`C_`, tavolozza in `r.c` TINT/SW1/SW2, 7 colori); `scegli.py` trova la caduta più pulita; `scena.py` vasca, pioli, numero di biglie. Cancella `out.bin` per una caduta nuova.
 - **`kit/ciotola/`** (tipo B) — `bash run.sh` cerca i semi buoni, `bash run.sh SEME uscita.mp4`. Biglie di vetro in una ciotola di legno, luce tra le foglie. Varianti: pietra, sabbia, acqua, candela di sera, pioggia su foglie.
@@ -151,6 +162,11 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 | 31/12 20:00 (YT 31/12 18:36) | IG, TT, YT | 6 | Capodanno: 10 anelli = conto alla rovescia 10→2027, fuochi (motore `anelli_conto`) | P8, F9; asset `6b327f9fad5661ec9cd5c28a` |
 | **pronto**, non prima del 07/01 | da programmare su IG, TT, YT | 6 | Pallina d'oro che scappa da 12 anelli di perline di vetro (`anelli`) | asset `6b321000238beac1b2275863`; testo "Can it escape 12 rings of glass? 🔮" |
 | 01/01 01:00 (YT 03/01 22:18) | IG, TT, YT | 13 | Sfera d'acciaio che scopre un arcobaleno sotto la sabbia nera (motore `sabbia`, loop perfetto) | F5; asset `6b321002615848b06c5e3c81` |
+
+**Da rifare più lenti, richiesta di Diego del 29/12 (precedenza su tutto):**
+1. **Incastri** (31/12 01:00, asset `6b33627e6955cd125532ff36`): tra 6 e 8,4 s entrano 8 pezzi in 2,4 s, troppi. Allarga `SQ` ad almeno 1,1 s a pezzo (12 pezzi vanno bene, cambia il testo se non sono più 15), poi sostituisci il video nei post di IG e TikTok con `edit_post`.
+2. **Palla d'oro al contrario** (IG e TT 05/01 01:00, YT 04/01, asset `6b324eec2c1cb6480d44c3e1`): era passata da `rimonta_soft.py`. Rifalla intera dal motore, senza tagli, con i tempi nuovi, e sostituiscila nei 3 post.
+3. **Gara 02** (YT 05/01): vecchia, partenza lenta e biglie piccole: rifare con inquadratura stretta o sostituire.
 
 **Da fare alla prossima esecuzione (scritto il 29/12):** liberi su IG e TT 01/01 20:00, 02/01 01:00, 02/01 20:00, 03/01 01:00, 04/01 01:00 e 04/01 20:00. YouTube e' pieno fino al 05/01: il 29/12 Buffer ha rifiutato altri due Short ("maximum number of posts YouTube allows in a day (0)"); riprovare a programmare i due segnati "YT da programmare".
 
