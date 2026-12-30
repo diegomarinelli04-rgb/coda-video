@@ -222,7 +222,7 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 ## Registro
 | Data uscita | Canali | Tipo o n. trend | Video | Note |
 |---|---|---|---|---|
-| 30 o 31/12, a mano da Diego | TT (poi IG e YT) | **C** lancette | Orologio con le lancette affilate, da 1 a 2.027 palline a mezzanotte (motore `cerchio_orologio`, seme 32, RS 32, 21,5 s, loop) | chiesto da Diego in chat e consegnato a lui; "How many by midnight? 🕛"; NON riprogrammarlo su TikTok |
+| 30/12 ~19:39, a mano da Diego | TT (IG e YT liberi) | **C** lancette | Orologio con le lancette affilate, da 1 a 2.027 palline a mezzanotte (motore `cerchio_orologio`, seme 32, RS 32, 21,5 s, loop) | chiesto da Diego in chat e consegnato a lui; "How many by midnight? 🕛"; NON riprogrammarlo su TikTok |
 | 27/12 18:19 | IG, TT, YT | 4 | Biglie nella ciotola di legno | "Watch until the last marble drops" |
 | 28/12 01:00 (YT 05/01 22:24) | IG, TT, YT | 2 | Gara 02: legno chiaro su muro salvia, scalini e bivio (vince VERDE) | P4; pista 22, asset `6b31513a31be2c2330812756` |
 | 28/12 20:00 | IG, TT | 1 | Tre forbici che mancano la pallina 4 volte in modo naturale, poi 2.000 palline | P1, F1; asset `6b32a0106955cd125531b127`, seme 182587 |
