@@ -37,9 +37,10 @@ c_=lambda h:(np.array([int(h[i:i+2],16) for i in(0,2,4)])/255.)**2.2
 COL=np.array([c_(h) for h in['E3A93C','AEB8C6','2F7BEA', 'E8483F','C25BE0','F2C230', 'F0764A','F6BE45','20B08A', '3FA9F5','2EBD6B','F0436E', '6C5CE7','D88C5A','18B7C4']],'f4')
 ANG=np.array([.25,.1,-.35, .3,0,.12, 0,.12,-.2, .15,.35,-.12, .25,.0,-.5]) # orientamento dei fori
 # ---- copione: cella, istante d'arrivo all'imbocco, modo
-G_=55.;SQ=[(7,.30,'drop',0),(3,1.35,'spin',-1),(14,2.30,'slide',1),(1,3.20,'spin',1),(11,4.05,'flip',-1),(6,4.85,'slide',-1),(9,5.50,'flip',1),(5,6.10,'drop',0),(13,6.62,'spin',1),(0,7.05,'slide',-1),(8,7.45,'flip',1),(12,7.80,'drop',0),(2,8.12,'spin',-1),(10,8.42,'flip',-1),(4,9.75,'sink',0)]
-T_IN={'drop':.20,'spin':.24,'slide':.24,'flip':.20,'sink':1.35}
-TP=11.75;TPD=1.05;TB=13.05;TBD=.55;END=13.95;NF=int(round(END*60));END=NF/60   # piatto che si sfila, torna, fine
+KV=.70   # ritmo lento (Diego 29/12): avvicinamento e ingresso a 0,7x, almeno 1,1 s a pezzo
+G_=55.;SQ=[(7,.32,'drop',0),(3,1.50,'spin',-1),(14,2.72,'slide',1),(1,3.86,'spin',1),(11,5.04,'flip',-1),(6,6.26,'slide',-1),(9,7.38,'flip',1),(5,8.54,'drop',0),(13,9.66,'spin',1),(0,10.86,'slide',-1),(8,11.98,'flip',1),(12,13.12,'drop',0),(2,14.24,'spin',-1),(10,15.40,'flip',-1),(4,17.05,'sink',0)]
+T_IN={'drop':.20/KV,'spin':.24/KV,'slide':.24/KV,'flip':.20/KV,'sink':1.55}
+TP=19.20;TPD=1.20;TB=20.68;TBD=.62;END=21.65;NF=int(round(END*60));END=NF/60   # piatto che si sfila, torna, fine
 CC=lambda k:np.array([(k%3-1)*PX,(k//3-2)*PY])
 def Rz(a): c,s=np.cos(a),np.sin(a);return np.array([[c,-s,0],[s,c,0],[0,0,1.]])
 def Rax(ax,a): ax=np.asarray(ax,float);ax/=np.linalg.norm(ax);K=np.array([[0,-ax[2],ax[1]],[ax[2],0,-ax[0]],[-ax[1],ax[0],0]]);return np.eye(3)+np.sin(a)*K+(1-np.cos(a))*K@K
@@ -64,7 +65,7 @@ def state(k,t0,mode,sd,t):   # ('no'|'mov'|'set', R, centro, z base)
         if mode=='sink': z=-TK*(.10*(1-np.exp(-u/.05))+.90*np.where(s<1,(1-(1-s)**1.55)*.35+.65*s**1.25,1))
         else: z=-TK*(1-(1-s)**1.9)
         return 'mov',I,np.array([x,y,z+PH/2]),z
-    v=-u;z0=PH/2+.004
+    v=-u*KV;z0=PH/2+.004
     if mode in('drop','spin','sink'):
         v0={'drop':9.,'spin':7.,'sink':3.}[mode];z=v0*v+.5*G_*v*v
         if z>26: return 'no',None,None,0
@@ -82,7 +83,7 @@ def states(t):   # con riaggancio: cio che sta per arrivare all'inizio si vede g
     out={}
     for k,t0,mode,sd in SQ:
         s=state(k,t0,mode,sd,t)
-        if t>TF[k]+.3 or (t>END-1.4 and s[0]=='no'): s=state(k,t0,mode,sd,t-END)
+        if t>TF[k]+.3 or (t>END-1.9 and s[0]=='no'): s=state(k,t0,mode,sd,t-END)
         out[k]=s
     return out
 fp=lambda a:a.ctypes.data_as(ct.POINTER(ct.c_float));c4=lambda a:np.ascontiguousarray(np.asarray(a,'f4'));f_=ct.c_float

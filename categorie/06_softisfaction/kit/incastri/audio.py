@@ -24,15 +24,15 @@ for (k,t0,mode,sd),m in zip(SQ,MEL):
     add(N_,t0-.004,clack(.8),.13*v,p)                     # sfiora l'imbocco
     add(N_,t0+.0,air(d*1.2,300,2400),.050*v,p)            # aria spinta fuori
     T=t0+d*.80;add(B,T,clack(),.44*v,p);add(B,T,ring(m),.20*v,p);add(B,T+.004,ring(m+12,.5),.05*v,-p)
-    if mode=='slide': add(N_,t0-.72,scrape(.72),.055,p)
-    if mode in('flip','spin'): add(N_,t0-.55,air(.55,400,2600),.030,p)
-    if mode=='drop': add(N_,t0-.30,air(.32,300,1800),.030,p)
+    if mode=='slide': add(N_,t0-1.03,scrape(1.03),.055,p)
+    if mode in('flip','spin'): add(N_,t0-.75,air(.75,400,2600),.030,p)
+    if mode=='drop': add(N_,t0-.42,air(.44,300,1800),.030,p)
 # il piatto si sfila, i pezzi cadono a cascata
 def steel(d): t=t_(d);g=np.abs(noise(d,25,90)[:len(t)]);return (noise(d,1200,6800)[:len(t)]*(.45+.55*g)+.5*noise(d,260,520)[:len(t)])*np.sin(pi*np.clip(t/d,0,1))**.6
 add(N_,TP,steel(TPD),.070,0);add(N_,TB,steel(TBD)[::-1],.070,0);add(B,TB+TBD*.93,clack(1.2),.55,0);add(B,TB+TBD*.93,ring(48),.16,0)
 for k in range(NC):
     T=TF[k]+.29;p=CC(k)[0]/4;add(B,T,clack(.5),.26*rng.uniform(.8,1.1),p);add(B,T,ring(MEL[14-(k//3)*3-(k%3)]-12),.11,p);add(B,T+rng.uniform(.06,.11),clack(.4),.09,p)
-r=np.stack([noise(NF/60,250,1800)[:n] for _ in(0,1)],1)*.0022
+r=np.stack([noise(NF/60+.1,250,1800)[:n] for _ in(0,1)],1)*.0022
 t=t_(1.6);ir=np.stack([flt(rng.normal(size=len(t)),5000,'low') for _ in(0,1)],1)*np.exp(-t/.26)[:,None]*np.minimum(1,t/.006)[:,None];ir/=np.sqrt((ir**2).sum(0))
 def wet(b_): return np.fft.irfft(np.fft.rfft(b_,axis=0)*np.fft.rfft(ir,n,axis=0),n,axis=0)
 X=B+N_+r+.26*wet(B)+.12*wet(N_);X=flt(np.r_[X[-SR:],X].T,38,'high').T[SR:];X*=.54/np.percentile(np.abs(X),99.5);a=np.abs(X);X=np.where(a>.55,np.sign(X)*(.55+.28*np.tanh((a-.55)/.28)),X)
