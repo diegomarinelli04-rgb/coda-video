@@ -23,6 +23,20 @@ Il giorno è quello della data di uscita (l'01:00 di sabato è già sabato). In 
 
 **R, i soft (giovedì e venerdì).** Qualcosa che cade o si appoggia su qualcosa di morbido, o un oggetto morbido che cade su uno duro: come la ciambella sulla piramide di marmo, la sfera sulla gelatina e l'**hamburger** (Diego il 30/12 lo cita come esempio che gli piace: non è più tra i bocciati, ma va fatto in una versione nostra, con un'idea diversa da quelli già visti in giro). Sempre lenti, soggetto grande, da 0 a 100%.
 
+**R2, le "facce" (Diego, 30/12/2026).** "Prima era una faccia, poi 2 facce, poi 3 facce, fino a non so quante che la coperta era completamente molla." Un telo o una sfoglia cade sempre sullo stesso oggetto; ogni volta è diviso in più facce: 1 (una tavola rigida che sbatte e scivola), 2 (si piega come un libro), 8, 32, 256, 4.096, 65.536 (seta). Al posto della percentuale si vede il numero di facce, e deve essere **quello vero della maglia simulata**.
+- Serve un motore nuovo, `kit/facce`: simulazione di stoffa (particelle con vincoli di distanza e piega, attrito, contatto con sé stessa) e lo stesso rendering di `sfera_gelatina`. Con poche facce le pieghe avvengono SOLO sugli spigoli e la superficie resta sfaccettata; sfumature morbide solo alla fine.
+- Ogni caduta 3-4 s, 6-7 cadute, l'ultima più lenta e lunga. Suono coerente: legno, poi cartone, poi stoffa, poi seta.
+- Come sta andando su YouTube (visto il 30/12): moltissimi "1 face vs 16k faces" uguali, quasi tutti tra 1.000 e 24.000 visualizzazioni, uno a 852.000. Già visti e da NON rifare: palla sotto un telo, cono di metallo, omino a letto con la coperta, gatto con la seta, personaggi di giochi o marchi. Il nostro deve avere un materiale o una scena che nessuno ha.
+- Idee nostre, in ordine: (1) **fetta di formaggio sull'hamburger**, da lastra rigida a filante: unisce hamburger e facce; (2) impasto della pizza che cade su un pugno di legno; (3) tovaglia su una tavola apparecchiata, i bicchieri si rovesciano solo con le prime; (4) frittella sul bordo di una tazza; (5) goccia d'acqua che rotola: 8 facce sbatte, 100.000 scorre; (6) paracadute, con 1 faccia precipita e con molte plana; (7) sfoglia d'oro su una noce. Inventarne sempre di nuove.
+- Uscita: giovedì e venerdì insieme agli altri soft, **al massimo una "facce" a settimana**. La prima il 07/01.
+
+**Cerchio: cosa NON fare e idee nuove (30/12).** Diego ha mandato esempi: seghe a V che si chiudono, becco meccanico che morde, cerchio con 30.000 palline. Sono ispirazione, non modelli da copiare. La versione "it bites, they multiply" (bocche, becchi, mascelle, ingranaggi, squali, dinosauri) su YouTube è **già satura**: decine di copie uscite nell'ultima settimana, quasi tutte tra 1.000 e 2.000 visualizzazioni. Quindi niente bocche e niente morsi.
+- Attrezzi che non si vedono in giro: **tagliauova** a fili (una pallina in dieci fette), **cerniera lampo** che attraversa il cerchio, **lancette di un orologio** affilate (ogni giro è più veloce), **diaframma di una macchina fotografica** che si chiude, **stampini da biscotti** (da ogni pallina una stella e un cuore), rotella della pizza, porta girevole di vetro, filo che taglia il formaggio, timbro, pendolo.
+- Domande diverse, non solo "si riempie?": chi si rompe prima, l'attrezzo o le palline? Quale pallina resta intera? Quanti giri dell'orologio prima che si blocchi?
+- La nostra firma: materiali veri (gelatina, vetro, ottone, legno), luce da fotografia e fondo curato. Gli altri usano quasi tutti fondo nero e cerchio bianco sottile: noi no.
+
+**Diego propone spunti, non copioni** (30/12: "non seguire sempre i consigli che ti do, inventane di nuovi"): almeno metà dei video della settimana deve nascere da un'idea nuova di Biglia dentro le due famiglie. Mai copiare un video esistente.
+
 **Seguire quello che funziona:** ogni lunedì confronta gli ultimi 7 giorni (visualizzazioni e visione media su TikTok e Instagram). L'attrezzo migliore torna nella settimana dopo con 2 varianti; un attrezzo sotto 300 visualizzazioni su TikTok dopo 48 ore per due volte si mette da parte. Il calendario lo cambia solo Diego: se i numeri dicono altro, proponiglielo.
 
 **Conferme da fuori (30/12):** su TikTok @nexusboxlab (simulazioni con pressa idraulica) fa in media 3,1 milioni a video (dato virlo.ai); su YouTube "Multiplying balls inside a…" 1,56 milioni con un canale di sole simulazioni (dato vidIQ pubblico). Ispirarsi al metodo, mai copiare.
@@ -105,7 +119,7 @@ Sulla ciambella nel marmo: "li deve fare un po' più lentamente, perché sembra 
 |---|---|---|---|---|
 | 1 | Taglia e raddoppia, poi esplode (**il più forte: 27.047 visualizzazioni TikTok**) | energico | `cerchio_forbici`, `cerchio_mancate`, `cerchio_pistoni` (`cerchio_laser` solo come base di codice) | ghigliottina, elica, seghe sul bordo, spilli e bolle, frutta |
 | 2 | **[FERMO]** Gara di 3 biglie "pick your marble" | energico | `gara` | piste sempre nuove, spirali, altalene, acqua, notte con lanterne |
-| 3 | 0-100% soft | calmo | `soft_ciambella`, `sfera_gelatina` | oggetto che cade su un blocco di gelatina (fatto con sfera d'acciaio), stella, anello, cuore; basi diverse |
+| 3 | 0-100% soft e **facce** (da 1 a 65.536) | calmo | `soft_ciambella`, `sfera_gelatina`, `facce` (da costruire) | oggetto che cade su un blocco di gelatina (fatto con sfera d'acciaio), stella, anello, cuore; basi diverse |
 | 4 | **[FERMO]** Biglie in un luogo naturale | calmo | `ciotola` | ruscello con sassi, sabbia, pietra, candela |
 | 5 | **[FERMO]** Pallina musicale: ogni rimbalzo suona la nota giusta | energico | `musica` | melodie di pubblico dominio (Per Elisa, Canone, Alla turca, Carillon), barre di vetro o ghiaccio, lastre che si rompono, due biglie in duetto |
 | 6 | Fuga dai cerchi: una pallina rompe un anello alla volta | energico | `anelli` | fatto con 12 anelli di perline di vetro; variare: anelli esagonali o a spirale, ghiaccio, metallo, due palline in fuga, stanza buia con perline accese |
@@ -219,7 +233,7 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 
 **Da fare alla prossima esecuzione (scritto il 30/12):**
 - Liberi su IG e TT, in ordine: **02/01 01:00 (C)**, **02/01 20:00 (C)**, 03/01 01:00 (C), poi 03/01 20:00 da sostituire (C, forbici nuove), 04/01 01:00 e 20:00 (C), 05/01 20:00 (C).
-- Ordine consigliato dei C: ghigliottina, elica (02/01); pinze o pressa, forbici nuove (03/01); seghe sul bordo, spilli (04/01). Base `cerchio_mancate` e `cerchio_pistoni`. Prossimi R (07 e 08/01): palla d'oro lenta, hamburger in versione nostra, sabbia cinetica tagliata, rulli su gelatina.
+- Ordine consigliato dei C: ghigliottina e tagliauova (02/01); diaframma, forbici nuove (03/01); lancette d'orologio, cerniera lampo (04/01); stampini, elica (05/01). Base `cerchio_mancate` e `cerchio_pistoni`. Prossimi R: **facce: fetta di formaggio sull'hamburger (07/01 20:00)**, palla d'oro lenta (07/01 01:00), sabbia cinetica tagliata e rulli su gelatina (08/01). Il motore `facce` è nuovo: iniziarlo qualche giorno prima, non la mattina stessa.
 - YouTube a mano: ogni giorno mandare a Diego il più forte non ancora uscito. Dopo i pistoni: sfera su gelatina, poi galassia e tre forbici (versione naturale).
 - YouTube su Buffer: restano programmati Capodanno 31/12 18:36, sabbia 03/01, palla d'oro 04/01; se danno errore non riprovarli, mandare il file a Diego.
 
