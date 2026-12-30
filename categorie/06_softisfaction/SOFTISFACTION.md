@@ -5,6 +5,28 @@ Il 27/12/2026 Diego ha affidato a Claude i tre profili **Softisfaction**: "da or
 ## NUOVA LINEA (Diego, 29/12/2026 sera: vale sopra TUTTO il resto di questo file)
 "I video con le palline che cadono sul muro non funzionano: deve fare solamente quelli rilassanti con le varie densità, soft e così via, e quelli dove c'è il cerchio e taglia con le forbici, con i pistoni, con le altre cose e si dividono le palline."
 
+### CALENDARIO DELLA SETTIMANA (Diego, 30/12/2026: vale sopra i ritmi scritti più sotto)
+"Quello delle forbici su TikTok è andato molto bene, 35.000 visualizzazioni. Dobbiamo seguire quell'andamento: 3 giorni video così, 2 giorni video soft e gli altri 2 giorni video come quello delle forbici. Però cerchiamo di seguire un trend che funziona."
+
+| Giorno | 01:00 | 20:00 |
+|---|---|---|
+| lunedì, martedì, mercoledì | C | C |
+| giovedì, venerdì | R | R |
+| sabato, domenica | C | C |
+
+Il giorno è quello della data di uscita (l'01:00 di sabato è già sabato). In tutto 10 video C e 4 R a settimana.
+
+**C, le varianti del vincitore.** Punto di partenza sempre le tre forbici del 28/12 (`cerchio_mancate`): un'idea sola, cerchio grande, attrezzi che per poco non prendono la pallina, il numero che cresce, la domanda aperta fino alla fine.
+- I due C dello stesso giorno hanno **attrezzo, materiale e sfondo diversi**: uno di taglio (forbici, ghigliottina, elica, seghe, lama a molla) e uno che schiaccia o buca (pistoni, pressa, pinze, martello, spilli).
+- Le **forbici** possono tornare ogni **3 giorni**, cambiando almeno tre cose: numero di forbici, materiale della pallina, colori e sfondo, partenza, finale. Gli altri attrezzi ogni 6 giorni.
+- Mai ripubblicare lo stesso video o cambiare solo i colori: il primo C dopo un vincitore cambia UNA cosa importante, così si capisce cosa funziona.
+
+**R, i soft (giovedì e venerdì).** Qualcosa che cade o si appoggia su qualcosa di morbido, o un oggetto morbido che cade su uno duro: come la ciambella sulla piramide di marmo, la sfera sulla gelatina e l'**hamburger** (Diego il 30/12 lo cita come esempio che gli piace: non è più tra i bocciati, ma va fatto in una versione nostra, con un'idea diversa da quelli già visti in giro). Sempre lenti, soggetto grande, da 0 a 100%.
+
+**Seguire quello che funziona:** ogni lunedì confronta gli ultimi 7 giorni (visualizzazioni e visione media su TikTok e Instagram). L'attrezzo migliore torna nella settimana dopo con 2 varianti; un attrezzo sotto 300 visualizzazioni su TikTok dopo 48 ore per due volte si mette da parte. Il calendario lo cambia solo Diego: se i numeri dicono altro, proponiglielo.
+
+**Conferme da fuori (30/12):** su TikTok @nexusboxlab (simulazioni con pressa idraulica) fa in media 3,1 milioni a video (dato virlo.ai); su YouTube "Multiplying balls inside a…" 1,56 milioni con un canale di sole simulazioni (dato vidIQ pubblico). Ispirarsi al metodo, mai copiare.
+
 **Si fanno solo due famiglie:**
 - **R - Rilassanti a densità diverse** (motori `soft_ciambella`, mpm): lo stesso oggetto da 0 a 100% di morbidezza, duro, gomma, gelatina, crema, liquido; miele, slime, cera, sabbia cinetica tagliata, pressa o rulli lenti su materiali morbidi. Cambiano ogni volta oggetto, base, materiale, colori e gesto.
 - **C - Il cerchio che divide** (motori `cerchio_mancate`, `cerchio_forbici`): una pallina in un cerchio e un attrezzo che la divide in due, poi quattro, fino a riempire tutto. Ogni volta un attrezzo diverso: forbici, pistoni, ghigliottina, elica, seghe sul bordo, spilli, martello, pinze, lama a molla. I vecchi "Pistoni e seghe" restano scartati per la resa piatta: i pistoni ora si rifanno, ma con la qualità delle tre forbici.
@@ -13,12 +35,13 @@ Il 27/12/2026 Diego ha affidato a Claude i tre profili **Softisfaction**: "da or
 
 **I numeri che lo confermano (29/12):** tre forbici 5.561 visualizzazioni su TikTok e 1.446 su Instagram; ciambella soft 1.656 su Instagram; gara di biglie 229 e 129.
 
-**Ritmo:** ogni giorno un video R e uno C (C alle 20:00, R all'01:00). La regola dei 6 giorni ora vale per il singolo attrezzo o oggetto, non per la famiglia: le forbici non tornano prima di 6 giorni, ma il giorno dopo si può fare la ghigliottina. Partenze e finali sempre diversi, ritmo lento e soggetto grande come scritto sotto.
+**Ritmo:** vedi il calendario qui sopra. La regola dei 6 giorni vale per il singolo attrezzo o oggetto, non per la famiglia (le forbici ogni 3). Partenze e finali sempre diversi, ritmo lento e soggetto grande come scritto sotto.
 
 **Post da sistemare (aggiornato il 30/12):**
 1. Fatto il 30/12: "Guess the picture" sostituito dai **pistoni** (IG e TT 30/12 20:00); incastri rifatti lenti (31/12 01:00).
-2. Da sostituire: gara 01 del **03/01 20:00** su IG e TT, con un video C (ghigliottina, elica o seghe: i pistoni sono appena usciti).
-3. Da rifare lenta: palla d'oro del 05/01 01:00 (vedi sotto).
+2. Da sostituire: gara 01 del **03/01 20:00** su IG e TT, con le **forbici nuove**.
+   Il 30/12 la sfera su gelatina è stata spostata dal 02/01 01:00 al **01/01 20:00** (venerdì = R): sabato 02/01 servono 2 video C, 01:00 e 20:00.
+3. Palla d'oro del 05/01 01:00: martedì è giorno C. Rifalla lenta e portala a **giovedì 07/01**; al suo posto un C, spostandola solo quando il C è pronto.
 4. Restano: Capodanno 31/12 20:00, sabbia 01/01 01:00.
 5. Si sostituisce con `edit_post` solo quando il video nuovo è pronto e controllato.
 
@@ -26,10 +49,10 @@ Il 27/12/2026 Diego ha affidato a Claude i tre profili **Softisfaction**: "da or
 
 ## Regole di Diego
 - **Instagram e TikTok: 2 video al giorno. YouTube: 1 al giorno.**
-- **Alternare sempre i tipi**, su ogni canale (mai due video dello stesso tipo di fila sullo stesso canale) e **ogni giorno video diversi**: mai lo stesso meccanismo con solo un colore cambiato.
+- **Ogni giorno video diversi** (la vecchia regola di alternare i tipi è superata dal calendario del 30/12): mai lo stesso meccanismo con solo un colore cambiato.
 - Tipi che gli piacciono (aggiornato il 29/12): **cerchio che divide** e **rilassanti a densità diverse**. Le gare di biglie non si fanno più.
 - **Non troppo statici**: qualcosa di nuovo deve succedere ogni 2-3 secondi.
-- Realistici, naturali, alta qualità. Bocciati: l'hamburger ("già fatto da altri"), la cascata di lame ("poco realistico, troppo schematico"). Il laser da solo gli era sembrato "poco soddisfacente", poi l'ha rivalutato: serve contatto, peso, crescendo, esplosione.
+- Realistici, naturali, alta qualità. Bocciati: la cascata di lame ("poco realistico, troppo schematico"). Il laser da solo gli era sembrato "poco soddisfacente", poi l'ha rivalutato: serve contatto, peso, crescendo, esplosione.
 - **Niente musica e niente voce**: solo suoni che nascono dagli oggetti (legno, vetro, tagli, note intonate). Scritte corte **in inglese**.
 - Temi universali: niente su Diego, la sua famiglia o luoghi suoi. Niente personaggi o marchi famosi.
 - Solo codice: mai generatori a pagamento (ElevenLabs, vidIQ, Higgsfield, Kling).
@@ -39,7 +62,7 @@ Il 27/12/2026 Diego ha affidato a Claude i tre profili **Softisfaction**: "da or
 "Ogni giorno 2 video e **ogni video un trend diverso**. Su YouTube un giorno un trend, un giorno un altro. Canale **molto dinamico**: deve attirare chi cerca questi video all'infinito."
 
 Regole pratiche:
-- I 2 video di un giorno sono sempre di **due trend diversi**, uno energico e uno calmo. Un trend non torna prima di **6 giorni**; quando torna cambia oggetto, percorso e colori.
+- I 2 video di un giorno seguono il calendario del 30/12 (C+C o R+R), sempre con attrezzo o oggetto diversi.
 - YouTube: ogni giorno un trend diverso da quello del giorno prima; scegli tra i video già usciti o in uscita su IG/TikTok quello più forte non ancora messo su YouTube.
 - **Loop**: l'ultimo fotogramma si riattacca al primo senza stacco ogni volta che si può (gare escluse), così si riguarda senza accorgersene.
 - **Primo secondo**: il movimento è già partito e si capisce la domanda (chi vince? cosa succede a 100? regge?). Niente introduzioni ferme, tranne la scelta della biglia.
@@ -185,7 +208,7 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 | 30/12 01:00 (YT da programmare, 06/01 22:27) | IG, TT, poi YT | 17 | Gocce di lustrini che diventano una galassia, la camera entra in un lustrino (motore `galassia`, loop perfetto, 13,5 s) | P2, F4; asset `6b335c9f366ceb3c11b4259d`; titolo YT "Look closer… every drop is a galaxy 🌌" |
 | 31/12 01:00 (YT da programmare, 07/01 22:30) | IG, TT, poi YT | 18 | 15 forme di metallo che entrano al primo colpo, poi cade tutto (motore `incastri`, loop, **versione lenta da 21,7 s del 30/12**) | P3, F3; asset `6b34bb22c0386f9d132e93a5` (la veloce era `6b33627e6955cd125532ff36`); titolo YT "15 shapes. Everything fits, first try 🧩" |
 | 31/12 20:00 (YT 31/12 18:36) | IG, TT, YT | 6 | Capodanno: 10 anelli = conto alla rovescia 10→2027, fuochi (motore `anelli_conto`) | P8, F9; asset `6b327f9fad5661ec9cd5c28a` |
-| 02/01 01:00 (YT da mandare a Diego, dal 31/12 in poi) | IG, TT, poi YT | **R** sfera su gelatina | 0-100% soft: sfera d'acciaio che cade su un cubo di gelatina trasparente (blu, turchese, verde, arancio, fragola); al 100% si scioglie e cola sul marmo bianco (motore `sfera_gelatina`, 22,3 s: tolti 0,6 s di immagine ferma dopo il primo rimbalzo) | P9, F7; asset `6b34ca5d87c7f094fe87f813`; "0% to 100% soft… wait for 100% 🍓" |
+| **01/01 20:00** (era 02/01 01:00; YT da mandare a Diego, dal 31/12 in poi) | IG, TT, poi YT | **R** sfera su gelatina | 0-100% soft: sfera d'acciaio che cade su un cubo di gelatina trasparente (blu, turchese, verde, arancio, fragola); al 100% si scioglie e cola sul marmo bianco (motore `sfera_gelatina`, 22,3 s: tolti 0,6 s di immagine ferma dopo il primo rimbalzo) | P9, F7; asset `6b34ca5d87c7f094fe87f813`; "0% to 100% soft… wait for 100% 🍓" |
 | **pronto**, non prima del 07/01 | da programmare su IG, TT, YT | 6 | Pallina d'oro che scappa da 12 anelli di perline di vetro (`anelli`) | asset `6b321000238beac1b2275863`; testo "Can it escape 12 rings of glass? 🔮" |
 | 01/01 01:00 (YT 03/01 22:18) | IG, TT, YT | 13 | Sfera d'acciaio che scopre un arcobaleno sotto la sabbia nera (motore `sabbia`, loop perfetto) | F5; asset `6b321002615848b06c5e3c81` |
 
@@ -195,8 +218,8 @@ Copia la cartella in `/tmp` e lavora lì. Servono numpy, scipy, opencv, pillow, 
 3. **Gara 02** (YT 05/01): vecchia, partenza lenta e biglie piccole: rifare con inquadratura stretta o sostituire.
 
 **Da fare alla prossima esecuzione (scritto il 30/12):**
-- Liberi su IG e TT, in ordine: **01/01 20:00 (C)**, 02/01 20:00 (C), 03/01 01:00 (R), 04/01 01:00 (R), 04/01 20:00 (C); da sostituire 03/01 20:00 (C).
-- Prossimi attrezzi C: ghigliottina, elica, seghe sul bordo (base `cerchio_pistoni`). Prossimi R: palla d'oro lenta, sabbia cinetica tagliata, rulli su gelatina.
+- Liberi su IG e TT, in ordine: **02/01 01:00 (C)**, **02/01 20:00 (C)**, 03/01 01:00 (C), poi 03/01 20:00 da sostituire (C, forbici nuove), 04/01 01:00 e 20:00 (C), 05/01 20:00 (C).
+- Ordine consigliato dei C: ghigliottina, elica (02/01); pinze o pressa, forbici nuove (03/01); seghe sul bordo, spilli (04/01). Base `cerchio_mancate` e `cerchio_pistoni`. Prossimi R (07 e 08/01): palla d'oro lenta, hamburger in versione nostra, sabbia cinetica tagliata, rulli su gelatina.
 - YouTube a mano: ogni giorno mandare a Diego il più forte non ancora uscito. Dopo i pistoni: sfera su gelatina, poi galassia e tre forbici (versione naturale).
 - YouTube su Buffer: restano programmati Capodanno 31/12 18:36, sabbia 03/01, palla d'oro 04/01; se danno errore non riprovarli, mandare il file a Diego.
 
